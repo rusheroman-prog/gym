@@ -109,6 +109,7 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;st
 .set-row .stepper input{height:40px;font-size:18px}
 .small-actions{display:flex;gap:8px;margin:6px 0 14px}
 .small-actions button{flex:1;padding:9px;border-radius:10px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--hint) 12%,transparent)}
+.small-actions{flex-wrap:wrap}.small-actions button[data-a="heavy"]{flex-basis:100%}.small-actions button.on{background:color-mix(in srgb,var(--warn) 22%,transparent)}
 #toast{position:fixed;left:50%;bottom:calc(92px + var(--safe-b));transform:translateX(-50%) translateY(20px);opacity:0;background:rgba(20,20,22,.92);color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;max-width:90vw;transition:.25s;pointer-events:none;z-index:20;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .loading{padding:60px 0;text-align:center;color:var(--hint)}
@@ -1101,11 +1102,48 @@ function lastEntry(key, beforeDs, work){
 function entries(key){ return sortedDays().filter(ds => S.days[ds].ex && S.days[ds].ex[key]).map(ds => ({ds, ...S.days[ds].ex[key]})); }
 const allHi = (key, r) => { const e = EX[key]; return r.length >= e.sets && r.slice(0, e.sets).every(x => x >= e.hi); };
 const deloadW = w => Math.round(w*0.6/2.5)*2.5;
+/* Пауза в упражнении: сила держится ~2–3 недели, «чувство веса» уходит быстрее.
+   cut — насколько снизить вес в первую тренировку после паузы, n — за сколько тренировок вернуться к прежнему */
+const GAP_RULES = [[10, 0, 0], [17, 0, 0], [28, .10, 1], [56, .20, 3], [1e9, .30, 4]];
+const gapRule = g => { const i = GAP_RULES.findIndex(x => g <= x[0]); return {i, cut: GAP_RULES[i][1], n: GAP_RULES[i][2]}; };
+const roundW = (key, w) => { const g = EX[key].step >= 2.5 ? 2.5 : (EX[key].step || 1); return Math.max(g, Math.round(w / g) * g); };
+/* Состояние возврата: {g, cut, n, s, pre} — g дней паузы, s тренировок уже сделано после неё (0 = сегодня первая) */
+function gapState(key, beforeDs){
+  const all = entries(key).filter(x => x.ds < beforeDs); if (!all.length) return null;
+  const g0 = diffDays(fromIso(beforeDs), fromIso(all[all.length-1].ds));
+  const preOf = j => { for (let i = j; i >= 0; i--) if (!isDeload(fromIso(all[i].ds)) && all[i].wt != null) return all[i].wt; return null; };
+  if (g0 > 10){ const r = gapRule(g0); return {g: g0, ...r, s: 0, pre: preOf(all.length-1)}; }
+  /* сегодня без паузы — может, идёт возврат после недавней большой паузы */
+  for (let j = all.length-1, s = 1; j > 0 && s <= 4; j--){
+    const g = diffDays(fromIso(all[j].ds), fromIso(all[j-1].ds));
+    if (g > 17){ const r = gapRule(g); return s <= r.n ? {g, ...r, s, pre: preOf(j-1)} : null; }
+    if (!isDeload(fromIso(all[j].ds))) s++;
+  }
+  return null;
+}
 function suggest(key, beforeDs, deload){
   const e = EX[key], last = lastEntry(key, beforeDs, true) || lastEntry(key, beforeDs);
   if (!last || e.kind !== "w" || last.wt == null) return null;
   const hi = allHi(key, last.r), up = hi && last.rir !== 0, t = up ? last.wt + e.step : last.wt;
-  return {wt: deload ? deloadW(t) : t, up, hold: hi && last.rir === 0};
+  const base = {wt: deload ? deloadW(t) : t, up, hold: hi && last.rir === 0};
+  const gs = beforeDs && gapState(key, beforeDs);
+  if (!gs || gs.pre == null) return base;
+  if (gs.s === 0){
+    if (!gs.cut) return {wt: deload ? deloadW(gs.pre) : gs.pre, up: false, hold: false, gap: gs};
+    const w = roundW(key, gs.pre * (1 - gs.cut));
+    return {wt: deload ? Math.min(w, deloadW(gs.pre)) : w, up: false, hold: false, gap: gs};
+  }
+  /* возврат шагами: если в прошлый раз было на пределе и не добрал повторы — не форсируем */
+  if (deload || (last.rir === 0 && !hi)) return base;
+  const target = Math.min(gs.pre, roundW(key, gs.pre * (1 - gs.cut * (1 - gs.s / gs.n))));
+  return target >= base.wt ? {wt: target, up: true, hold: false, gap: gs, ret: true} : base;
+}
+function gapNote(key, sug){
+  if (!sug || !sug.gap) return "";
+  const {g, s, n, pre, cut} = sug.gap;
+  if (s === 0 && !cut) return `Перерыв ${g} дн. — вес оставляем ${fmt(pre)} кг, без прибавки. Сила за такой срок не уходит, первые подходы могут ощущаться тяжелее.`;
+  if (s === 0) return `Перерыв ${g} дн. — ${fmt(sug.wt)} кг вместо ${fmt(pre)} (−${Math.round(cut*100)}%). ${n === 1 ? `В следующий раз вернёмся к ${fmt(pre)} кг.` : `Вернёмся к ${fmt(pre)} кг за ${n} тренировки.`}`;
+  return `Возврат после перерыва: шаг ${s} из ${n} → ${fmt(sug.wt)} кг${sug.wt >= pre ? " — прежний вес" : `, цель ${fmt(pre)} кг`}.`;
 }
 function adviceText(key, wt, r, deload, rir){
   const e = EX[key];
@@ -1150,6 +1188,7 @@ function isPR(key, ds){
 function plateau(k){
   const e = EX[k]; if (!e) return null;
   const list = entries(k).filter(x => !isDeload(fromIso(x.ds)) && x.r && x.r.length && (e.kind !== "w" || x.wt > 0));
+  for (let i = list.length - 1; i > 0; i--) if (diffDays(fromIso(list[i].ds), fromIso(list[i-1].ds)) > 17){ list.splice(0, i); break; }
   if (list.length < 4) return null;
   const m = x => e.kind === "w" ? e1x(x) : Math.max(...x.r);
   let n = 0;
@@ -3327,7 +3366,7 @@ function vToday(){
       <div class="grow"><div class="ex-name">${e.name}${k !== orig ? ` <span class="tag">замена</span>` : ""}</div>
         <div class="ex-meta">${targetText(e, deload)} · отдых ${e.rest}</div>
         ${cur ? `<div class="ex-last"><b>Сделано: ${entryText(k, cur)}</b>${isPR(k, ds) ? ` <span class="pill warn">${ic("trophy")} рекорд</span>` : ""}</div>`
-              : last ? `<div class="ex-last"><span class="sub">${lbl}</span> ${entryText(k, last)}${sug ? ` <span class="pill ${sug.up && !deload ? "good" : ""}">${sug.up && !deload ? "↑ " : ""}${fmt(sug.wt)} кг</span>` : ""}${!deload && plateau(k) ? ` <span class="pill warn">плато</span>` : ""}</div>`
+              : last ? `<div class="ex-last"><span class="sub">${lbl}</span> ${entryText(k, last)}${sug ? ` <span class="pill ${sug.gap && !sug.ret ? "warn" : sug.up && !deload ? "good" : ""}">${sug.gap && !sug.ret ? (sug.gap.cut ? "↓ " : "= ") : sug.up && !deload ? "↑ " : ""}${fmt(sug.wt)} кг</span>` : ""}${sug && sug.gap ? ` <span class="pill muted">${sug.gap.s ? `возврат ${sug.gap.s}/${sug.gap.n}` : `перерыв ${sug.gap.g} дн.`}</span>` : ""}${!deload && plateau(k) ? ` <span class="pill warn">плато</span>` : ""}</div>`
                      : `<div class="ex-last"><span class="sub">Ещё не делал</span>${e.kind === "w" && e.def ? ` <span class="pill muted">старт ~${fmt(e.def)} кг</span>` : ""}</div>`}
         ${(S.cfg.mset || {})[k] ? `<div class="ex-note">⚙ ${esc(S.cfg.mset[k])}</div>` : ""}
         ${(cur || last) && (cur || last).note ? `<div class="ex-note">${ic("note")} ${esc((cur || last).note)}</div>` : ""}
@@ -3564,7 +3603,7 @@ function sheetInit(k, orig){
   else r = Array(sets).fill(e.kind === "t" ? e.lo : e.lo);
   while (r.length < sets) r.push(r[r.length-1] || e.lo);
   const ws = r.map((x, i) => cur && cur.ws && cur.ws[i] != null && cur.ws[i] !== wt ? cur.ws[i] : null);
-  return {k, wt, r, ws, edit: !!cur, orig: orig || k, rir: cur && cur.rir != null ? cur.rir : null, note: cur ? (cur.note || "") : ((last && last.note) || "")};
+  return {k, wt, r, ws, gapTxt: e.kind === "w" ? gapNote(k, sug) : "", edit: !!cur, orig: orig || k, rir: cur && cur.rir != null ? cur.rir : null, note: cur ? (cur.note || "") : ((last && last.note) || "")};
 }
 function openSheet(k, orig){
   S.sheet = sheetInit(k, orig);
@@ -3584,6 +3623,7 @@ function renderSheet(){
     ${TECH[k] ? `<div class="cue">${TECH[k].cue}</div>` : ""}
     <input id="exSet" class="tinp mset" maxlength="40" placeholder="Настройки тренажёра: сиденье 4, упор 2" value="${esc((S.cfg.mset || {})[k] || "")}">
     <div class="ex-meta" style="margin:6px 0 12px">${lbl} ${entryText(k, last)}${last && last.rir != null ? ` · запас ${last.rir === 0 ? "0" : last.rir === 1 ? "1–2" : "3+"}` : ""}</div>
+    ${!edit && S.sheet.gapTxt ? `<div class="note" style="margin:-4px 0 12px">${S.sheet.gapTxt}</div>` : ""}
     ${plateau(k) && !edit ? `<div class="note" style="margin:-4px 0 12px">${plateauTip(k)}</div>` : ""}
     ${W ? `<div class="sub" style="margin-bottom:6px">Рабочий вес, кг${e.per ? " (одна гантель)" : ""}</div>
       <div class="stepper"><button data-a="wt" data-s="-1" aria-label="Меньше">−</button><input id="wtIn" inputmode="decimal" value="${fmt(wt)}"><button data-a="wt" data-s="1" aria-label="Больше">+</button></div>
@@ -3593,7 +3633,7 @@ function renderSheet(){
       ${W ? `<input class="swt ${ws[i] != null ? "ov" : ""}" data-sw="${i}" inputmode="decimal" aria-label="Вес ${i+1}-го подхода" value="${fmt(ws[i] != null ? ws[i] : wt)}">` : ""}
       <div class="stepper"><button data-a="rep" data-i="${i}" data-s="-1" aria-label="Меньше">−</button><input data-rep="${i}" inputmode="numeric" aria-label="${unit} в ${i+1}-м подходе" value="${x}"><button data-a="rep" data-i="${i}" data-s="1" aria-label="Больше">+</button></div>
       <span class="sprev">${prevOf(i)}</span></div>`).join("")}
-    <div class="small-actions"><button data-a="setn" data-s="-1">− подход</button><button data-a="setn" data-s="1">+ подход</button></div>
+    <div class="small-actions"><button data-a="setn" data-s="-1">− подход</button><button data-a="setn" data-s="1">+ подход</button>${W && r.length > 1 ? `<button data-a="heavy" class="${S.sheet.heavy ? "on" : ""}" aria-pressed="${!!S.sheet.heavy}">${S.sheet.heavy ? "✓ Тяжело: −5% со 2-го" : "Тяжело идёт? −5%"}</button>` : ""}</div>
     ${e.kind !== "t" ? `<div class="sub" style="margin-bottom:6px">Запас в последнем подходе</div>
       <div class="seg" style="margin-bottom:12px">${[[0,"На пределе"],[1,"1–2 повт."],[3,"3 и больше"]].map(([v, l]) => `<button data-a="rir" data-v="${v}" class="${S.sheet.rir === v ? "on" : ""}">${l}</button>`).join("")}</div>` : ""}
     <input id="exNote" class="tinp" style="margin-bottom:14px" maxlength="80" placeholder="Заметка: ноет плечо, узкий хват…" value="${esc(S.sheet.note || "")}">
@@ -3722,6 +3762,12 @@ document.addEventListener("click", async ev => {
   if (a === "wt"){ readSheet(); const e = EX[S.sheet.k]; S.sheet.wt = Math.max(0, +(S.sheet.wt + (+el.dataset.s) * (e.step || 1)).toFixed(2)); haptic("light"); renderSheet(); }
   if (a === "rep"){ readSheet(); const i = +el.dataset.i, st = EX[S.sheet.k].kind === "t" ? 5 : 1; S.sheet.r[i] = Math.max(0, S.sheet.r[i] + (+el.dataset.s)*st); haptic("light"); renderSheet(); }
   if (a === "setn"){ readSheet(); const r = S.sheet.r; if (+el.dataset.s > 0 && r.length < 8) r.push(r[r.length-1] || EX[S.sheet.k].lo); if (+el.dataset.s < 0 && r.length > 1) r.pop(); renderSheet(); }
+  if (a === "heavy"){
+    readSheet(); const sh = S.sheet, on = !sh.heavy, lo = roundW(sh.k, sh.wt * .95);
+    sh.heavy = on;
+    for (let i = 1; i < sh.r.length; i++){ if (on && (sh.ws[i] == null || sh.ws[i] === sh.wt)) sh.ws[i] = lo < sh.wt ? lo : +(sh.wt - (EX[sh.k].step >= 2.5 ? 2.5 : 1)).toFixed(2); else if (!on && sh.ws[i] != null && sh.ws[i] < sh.wt) sh.ws[i] = null; }
+    haptic("light"); renderSheet();
+  }
   if (a === "rir"){ readSheet(); const v = +el.dataset.v; S.sheet.rir = S.sheet.rir === v ? null : v; haptic("light"); renderSheet(); }
   if (a === "save"){ readSheet(); await commitEntry(S.sheet, false); }
   if (a === "quick"){
