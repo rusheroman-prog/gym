@@ -1,0 +1,9 @@
+{
+  "name": "zal-gym-miniapp",
+  "private": true,
+  "description": "Telegram Mini App «Зал»: тренировки, питание, прогресс",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" }
+}
