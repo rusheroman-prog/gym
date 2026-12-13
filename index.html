@@ -198,6 +198,11 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;st
 .mealcard .fitem:first-of-type{border-top:0}
 .mealcard>.row{margin-bottom:2px}
 .mealcard.empty{padding:11px 16px;margin-bottom:6px}.mealcard.empty b{font-weight:500;color:var(--hint)}
+.tinp[readonly]{opacity:.55}
+.fdc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 4px 4px;font-size:15px}
+.fdc i{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--sep);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;color:var(--accent-text)}
+.fdc.on i{background:var(--accent);border-color:var(--accent)}
+.fdc .sub{display:block;font-size:12px;margin-top:1px}
 .tag{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-right:6px;vertical-align:1px;background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--link)}
 .tag.off{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
 .offh{font-size:12px;font-weight:600;color:var(--hint);text-transform:uppercase;letter-spacing:.4px;padding:10px 0 2px;border-top:1px solid var(--sep);margin-top:4px}
@@ -230,6 +235,8 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;st
 }
 @keyframes ringIn{from{stroke-dashoffset:var(--c)}}
 .streak{font-size:13px}
+.nc ul{margin:4px 0 0;padding-left:18px;font-size:14px}.nc li{margin:3px 0}.nc li .sub{font-size:12px}
+.ncw{display:grid;grid-template-columns:22px 1fr;gap:4px;margin-top:10px}.ncw>b{font-size:15px;padding-top:3px}
 .banner{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:color-mix(in srgb,var(--warn) 13%,var(--card));border-radius:16px;padding:12px 14px;margin:6px 0 10px}
 .banner b{display:block;font-size:15px}.banner .sub{font-size:12.5px}.banner>span:first-child{font-size:22px}
 .quick{padding:4px 16px}
@@ -337,7 +344,7 @@ button.pill{min-height:40px;padding:0 14px}
 .seg.mini button{min-height:32px}
 .myrow button{min-width:40px;min-height:40px}
 #panel [data-a=close]{min-width:44px;min-height:44px}
-.qline{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;margin-bottom:6px}
+.qline{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;margin-bottom:6px}.qline.q3{grid-template-columns:1fr 1.2fr .8fr}
 .qhalf{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--hint) 8%,transparent);text-align:left;min-height:52px}
 .qhalf b{font-size:17px;letter-spacing:-.3px}.qhalf span{font-size:12px;color:var(--hint)}
 .qhalf.todo b{color:var(--link);font-size:15px}
@@ -446,7 +453,7 @@ const EX = {
     tech:"Хват чуть шире плеч, бёдра под валиком, корпус слегка отклонён назад.\nТянешь рукоять к верху груди, локти вниз и назад, сводишь лопатки. Отпускаешь медленно."},
   rdl:     {name:"Румынская тяга", sets:3, lo:10, hi:10, step:5, rest:"90 с", kind:"w", def:40,
     tech:"Колени чуть согнуты и не меняют угол.\nОтводишь таз назад, гриф скользит по ногам до середины голени. Спина прямая.\nВозвращаешься, подавая таз вперёд."},
-  ohp:     {name:"Жим гантелей сидя вверх", sets:2, lo:10, hi:12, step:2, rest:"60 с", kind:"w", def:12,
+  ohp:     {name:"Жим гантелей сидя вверх", sets:2, lo:10, hi:12, step:2, rest:"90 с", kind:"w", def:12,
     tech:"Спинка скамьи вертикально, поясница прижата.\nГантели у плеч, выжимаешь вверх, не блокируя локти, опускаешь до уровня ушей."},
   plank:   {name:"Планка", sets:3, lo:30, hi:45, step:5, rest:"45 с", kind:"t",
     tech:"Упор на предплечья, локти под плечами. Голова, плечи, пятки в одну линию.\nПресс и ягодицы напряжены, таз не провисает и не задран."},
@@ -458,7 +465,7 @@ const EX = {
     tech:"Сидя, колени слегка согнуты, спина прямая.\nТянешь рукоять к низу живота, локти назад, лопатки вместе. Корпус не раскачиваешь."},
   lunge:   {name:"Выпады с гантелями", sets:3, lo:10, hi:10, step:2, rest:"90 с", kind:"w", def:10, per:"на ногу",
     tech:"Шаг вперёд, опускаешься до ~90° в обоих коленях, корпус вертикально.\nКолено над стопой, заднее почти у пола. Толкаешься передней пяткой.\nВес — одной гантели."},
-  facepull:{name:"Face pull", sets:3, lo:15, hi:15, step:2.5, rest:"60 с", kind:"w", def:15,
+  facepull:{name:"Face pull", sets:3, lo:15, hi:15, step:2.5, rest:"90 с", kind:"w", def:15,
     tech:"Канат на блоке на уровне глаз.\nТянешь к переносице, разводя концы каната, локти в стороны и вверх, лопатки сводишь в конце. Вес лёгкий.\nБез блока: разведения гантелей в наклоне 3×15."},
   kneeraise:{name:"Подъём коленей в висе", sets:3, lo:10, hi:15, step:0, rest:"60 с", kind:"b",
     tech:"Вис на турнике. Поднимаешь колени к груди, подкручивая таз.\nВниз медленно, без раскачки. Тяжело — делай на брусьях с упором локтями."},
@@ -494,6 +501,12 @@ Object.assign(EX, {
   abwheel:{name:"Ролик для пресса", sets:3, lo:8, hi:12, step:0, rest:"60 с", kind:"b", tech:"С колен. Укатываешься вперёд с прямой спиной, пока держишь пресс, возвращаешься за счёт пресса."},
   crunch:{name:"Скручивания на блоке", sets:3, lo:12, hi:15, step:2.5, rest:"60 с", kind:"w", def:30, tech:"На коленях, канат у головы. Скручиваешься, сближая рёбра и таз, бёдра неподвижны."},
   legraise:{name:"Подъём ног лёжа", sets:3, lo:12, hi:15, step:0, rest:"60 с", kind:"b", tech:"Поясница прижата, руки вдоль тела. Поднимаешь прямые ноги до вертикали, опускаешь медленно."},
+  /* Добавления нового цикла: мышцы, которым не хватало прямой работы */
+  seatcurl:{name:"Сгибание ног сидя", sets:3, lo:10, hi:12, step:2.5, rest:"90 с", kind:"w", def:30, tech:"Колени на оси тренажёра, валик бедра прижат. Сгибаешь до упора, возвращаешь 2–3 секунды."},
+  latraise:{name:"Махи гантелями в стороны", sets:2, lo:12, hi:15, step:1, rest:"90 с", kind:"w", def:6, tech:"Локти чуть согнуты. Поднимаешь руки в стороны до уровня плеч, опускаешь медленно. Вес — одной гантели."},
+  ohext:{name:"Разгибание на блоке из-за головы", sets:2, lo:10, hi:12, step:2.5, rest:"90 с", kind:"w", def:15, ss:"curl", tech:"Спиной к блоку, канат за головой, локти у головы. Разгибаешь руки вверх-вперёд, плечи неподвижны."},
+  curl:{name:"Сгибание рук с гантелями", sets:2, lo:10, hi:12, step:1, rest:"90 с", kind:"w", def:8, tech:"Локти прижаты к корпусу. Поднимаешь гантели до плеч, опускаешь 2 секунды. Вес — одной гантели."},
+  calf:{name:"Подъём на носки стоя", sets:3, lo:10, hi:15, step:5, rest:"60 с", kind:"w", def:40, tech:"Носки на краю платформы, колени прямые. Опускаешь пятки до растяжения, пауза, поднимаешься на носки."},
 });
 EX.squat.bar = true; EX.bench.bar = true; EX.rdl.bar = true;
 const ALT = {
@@ -501,7 +514,11 @@ const ALT = {
   rdl:["dbrdl","hipthrust","hyper","legcurl"], ohp:["machpress","arnold","bbohp"], plank:["deadbug","abwheel","kneeraise"],
   legpress:["hack","goblet","squat","smithsq"], incline:["incbb","incmach","dbbench"], row:["dbrow","tbar","machrow"],
   lunge:["bulg","stepup","goblet"], facepull:["rdfly","revpec"], kneeraise:["legraise","crunch","abwheel"],
+  seatcurl:["legcurl","hyper"], latraise:["machpress","arnold"],
 };
+/* Изоляция: цель по запасу 0–1, прогрессия даже «на пределе» */
+const ISO = new Set(["facepull","latraise","curl","ohext","calf","seatcurl","legcurl","rdfly","revpec","crunch","legraise","kneeraise"]);
+const rirGoal = k => ISO.has(k) ? "0–1" : "1–2";
 function altsFor(k){
   if (ALT[k]) return ALT[k].filter(x => EX[x]);
   const grp = Object.entries(ALT).find(([o, l]) => l.includes(k));
@@ -550,6 +567,11 @@ const TECH = {
   incline:{m:"Верх груди, передняя дельта, трицепс", cue:"Скамья 30°, локти под 45°", prep:"Скамья под 30°. Лопатки сведены, стопы в полу. Гантели над плечами, вес — одной гантели.", steps:["Опускай гантели 2–3 секунды к краям верха груди.","Локти ~45° к корпусу, предплечья вертикально.","Выжимай вверх и слегка своди, не стукая гантелями."], err:["Угол скамьи больше 45° — работают плечи","Локти в стороны","Отрыв лопаток вверху"], feel:"Верх груди под ключицами."},
   row:{m:"Середина спины, широчайшие, бицепс", cue:"Корпус неподвижен, локти назад", prep:"Сидя, стопы в упорах, колени слегка согнуты. Спина прямая, грудь вперёд.", steps:["Сведи лопатки, затем тяни рукоять к низу живота.","Локти идут назад вдоль корпуса, пауза 1 секунда.","Возвращай медленно, давая лопаткам разойтись."], err:["Раскачка корпусом","Округление спины при возврате","Плечи к ушам"], feel:"Между лопаток и по бокам спины."},
   lunge:{m:"Квадрицепс, ягодицы", cue:"Корпус вертикально, толкайся пяткой", prep:"Гантели в опущенных руках, стопы на ширине бёдер. Вес — одной гантели, повторы на каждую ногу.", steps:["Шаг вперёд, опускайся вертикально вниз.","Оба колена ~90°, заднее почти у пола.","Толкнись передней пяткой и вернись."], err:["Колено заваливается внутрь","Корпус падает вперёд","Короткий шаг — пятка отрывается"], feel:"Бедро и ягодица передней ноги. Не держишь равновесие — делай выпады назад."},
+  seatcurl:{m:"Задняя поверхность бедра", cue:"Валик прижимает бёдра, опускай медленно", prep:"Сиденье — колени на одной линии с осью тренажёра. Валик бедра плотно сверху, нижний валик над пятками. Спина прижата, корпус чуть вперёд.", steps:["Сгибай ноги до упора под сиденье.","Пауза 1 секунда.","Возвращай 2–3 секунды до почти прямых ног."], err:["Таз съезжает вперёд","Неполная амплитуда вверху","Бросок веса назад"], feel:"Задняя поверхность бедра. Сидя она растянута сильнее, чем лёжа, — поэтому растёт лучше."},
+  latraise:{m:"Средняя дельта", cue:"До уровня плеч, локти чуть согнуты", prep:"Стоя, гантели у бёдер, ладони к телу, корпус чуть вперёд. Вес — одной гантели, лёгкий.", steps:["Поднимай руки в стороны, ведя локтями.","Остановись на уровне плеч, кисти не выше локтей.","Опускай 2 секунды, не бросая."], err:["Рывок корпусом","Плечи тянутся к ушам","Руки выше плеч"], feel:"Бок плеча. Если работают трапеции — уменьши вес и опусти плечи."},
+  ohext:{m:"Трицепс, особенно длинная головка", cue:"Плечи неподвижны, локти у головы", prep:"Канат на нижнем блоке. Встань спиной к блоку, канат за головой, локти направлены вверх и прижаты к голове. Шаг вперёд, пресс напряжён.", steps:["Разгибай руки вверх-вперёд до прямых.","В конце разведи концы каната.","Опускай за голову 2 секунды до растяжения."], err:["Локти разъезжаются в стороны","Работает поясница","Короткая амплитуда внизу"], feel:"Задняя сторона плеча. Суперсетом: сразу после — сгибание на бицепс, отдых 90 с после пары."},
+  curl:{m:"Бицепс, плечевая мышца", cue:"Локти прижаты, без раскачки", prep:"Стоя, гантели в опущенных руках, ладони вперёд, локти у корпуса.", steps:["Сгибай руки до уровня плеч.","Пауза, напряги бицепс.","Опускай 2 секунды до прямых рук."], err:["Раскачка корпусом","Локти уходят вперёд","Неполное разгибание внизу"], feel:"Передняя сторона плеча. Идёт в паре с разгибанием из-за головы."},
+  calf:{m:"Икроножные", cue:"Внизу растяжение, вверху пауза", prep:"Тренажёр стоя или Смит: носки на краю платформы, колени прямые.", steps:["Опусти пятки как можно ниже, пауза 1 секунда.","Поднимись на носки до упора.","Пауза 1 секунда вверху, опускайся медленно."], err:["Пружинить без пауз","Сгибать колени","Короткая амплитуда"], feel:"Икры. Стоя растят их лучше, чем сидя."},
   facepull:{m:"Задняя дельта, ромбовидные, вращатели плеча", cue:"Локти выше кистей, концы каната врозь", prep:"Канат на блоке на уровне глаз, хват сверху. Шаг назад, руки прямые, корпус ровный.", steps:["Тяни канат к переносице.","Разводи концы каната, локти в стороны и вверх.","Пауза 1 секунда со сведёнными лопатками, вернись медленно."], err:["Слишком большой вес — тянет поясница","Локти ниже плеч","Рывок корпусом"], feel:"Задняя часть плеч и между лопаток. Вес лёгкий — это упражнение на качество."},
   kneeraise:{m:"Пресс, сгибатели бедра", cue:"Подкрути таз, без раскачки", prep:"Вис на турнике хватом на ширине плеч или упор локтями на брусьях.", steps:["Поднимай колени к груди, подкручивая таз вверх.","Пауза 1 секунда.","Опускай 2–3 секунды, гася раскачку."], err:["Раскачка","Подъём только ногами без подкрута таза","Бросок ног вниз"], feel:"Низ живота. Не хватает хвата — делай в упоре на локтях."},
   goblet:{m:"Квадрицепс, ягодицы, корпус", cue:"Локти между коленей, грудь вверх", prep:"Гантель вертикально у груди двумя руками, локти вниз. Стопы чуть шире плеч, носки врозь.", steps:["Садись между коленей до параллели.","Корпус вертикально, пятки на полу.","Вставай всей стопой."], err:["Пятки отрываются","Колени внутрь","Гантель уходит от груди"], feel:"Бёдра и ягодицы."},
@@ -582,12 +604,13 @@ const TECH = {
   legraise:{m:"Пресс, сгибатели бедра", cue:"Поясница прижата, опускай медленно", prep:"Лёжа на спине, руки вдоль тела, поясница прижата.", steps:["Поднимай прямые ноги до вертикали.","Опускай 2–3 секунды.","Не касайся пола."], err:["Прогиб в пояснице","Бросок ног","Помощь руками"], feel:"Низ живота. Тяжело — согни колени."}
 };
 /* Группы мышц: до «|» — основные (подход = 1), после — вспомогательные (подход = 0,5) */
-const MG = ["Грудь","Спина","Плечи","Квадрицепс","Ягодицы и бицепс бедра","Руки","Пресс"];
+const MG = ["Грудь","Спина","Плечи","Квадрицепс","Ягодицы","Бицепс","Пресс","Трицепс","Бицепс бедра","Икры"];
 const MUS = {
-  squat:"3,4|6", bench:"0|2,5", latpd:"1|5", rdl:"4|1", ohp:"2|5", plank:"6|", legpress:"3|4", incline:"0|2,5", row:"1|5", lunge:"3,4|", facepull:"2|1", kneeraise:"6|",
-  goblet:"3|4,6", hack:"3|4", smithsq:"3,4|", dbbench:"0|2,5", smithbench:"0|2,5", chestpress:"0|2,5", pushup:"0|5,6", pullup:"1|5", dbrow:"1|5", tbar:"1|5", machrow:"1|5",
-  dbrdl:"4|1", hipthrust:"4|", hyper:"4|1", legcurl:"4|", machpress:"2|5", arnold:"2|5", bbohp:"2|5,6", incbb:"0|2,5", incmach:"0|2", bulg:"3,4|", stepup:"3,4|",
-  rdfly:"2|1", revpec:"2|1", deadbug:"6|", abwheel:"6|1", crunch:"6|", legraise:"6|"
+  squat:"3,4|6", bench:"0|2,7", latpd:"1|5", rdl:"4,8|1", ohp:"2|7", plank:"6|", legpress:"3|4", incline:"0|2,7", row:"1|5", lunge:"3,4|", facepull:"2|1", kneeraise:"6|",
+  goblet:"3|4,6", hack:"3|4", smithsq:"3,4|", dbbench:"0|2,7", smithbench:"0|2,7", chestpress:"0|2,7", pushup:"0|7,6", pullup:"1|5", dbrow:"1|5", tbar:"1|5", machrow:"1|5",
+  dbrdl:"4,8|1", hipthrust:"4|", hyper:"4|8,1", legcurl:"8|", machpress:"2|7", arnold:"2|7", bbohp:"2|7,6", incbb:"0|2,7", incmach:"0|2", bulg:"3,4|", stepup:"3,4|",
+  rdfly:"2|1", revpec:"2|1", deadbug:"6|", abwheel:"6|1", crunch:"6|", legraise:"6|",
+  seatcurl:"8|", latraise:"2|", ohext:"7|", curl:"5|", calf:"9|"
 };
 function muscleVolume(mon){
   const v = MG.map(() => 0), a = iso(mon), b = iso(addDays(mon, 6)); let unknown = 0;
@@ -602,8 +625,9 @@ function muscleVolume(mon){
 function muscleCard(mon, ttl){
   const {v, unknown} = muscleVolume(mon), mx = Math.max(12, ...v);
   if (!v.some(x => x > 0)) return "";
+  const inProg = new Set(); [...WORKOUTS.A, ...WORKOUTS.B].forEach(k => (MUS[k] || "").replace("|", ",").split(",").filter(Boolean).forEach(i => inProg.add(+i)));
   return `<div class="card"><b>Объём по мышцам</b><div class="sub" style="font-size:13px">${ttl}, подходов на группу</div>
-    <div class="mvol">${MG.map((g, i) => `<div class="mv"><span>${g}</span><div class="mvb"><i class="${v[i] >= 10 ? "ok" : v[i] >= 6 ? "" : "low"}" style="width:${Math.round(v[i] / mx * 100)}%"></i><em style="left:${Math.round(6 / mx * 100)}%"></em><em style="left:${Math.round(10 / mx * 100)}%"></em></div><b>${fmt(v[i])}</b></div>`).join("")}</div>
+    <div class="mvol">${MG.map((g, i) => v[i] > 0 || inProg.has(i) ? `<div class="mv"><span>${g}</span><div class="mvb"><i class="${v[i] >= 10 ? "ok" : v[i] >= 6 ? "" : "low"}" style="width:${Math.round(v[i] / mx * 100)}%"></i><em style="left:${Math.round(6 / mx * 100)}%"></em><em style="left:${Math.round(10 / mx * 100)}%"></em></div><b>${fmt(v[i])}</b></div>` : "").join("")}</div>
     <div class="sub" style="font-size:12px;margin-top:8px">Метки — 6 и 10 подходов в неделю. Для тонуса хватает 6–8, для роста мышц нужно от 10. Вспомогательная работа считается за полподхода${unknown ? `. Свои упражнения (${unknown} подх.) не учтены` : ""}.</div></div>`;
 }
 function techHtml(k){
@@ -627,6 +651,34 @@ function applyProgram(){
 async function saveCfg(){ try { await Store.set("cfg", JSON.stringify(S.cfg)); } catch(e){ toast("Не удалось сохранить настройки"); } }
 function progOf(w){ return (S.cfg.prog && S.cfg.prog[w] ? S.cfg.prog[w] : DEF_WORKOUTS[w]).slice(); }
 function plannedList(w, day){ const sub = (day && day.sub) || {}; return WORKOUTS[w].map(k => sub[k] && EX[sub[k]] ? sub[k] : k); }
+/* Новый цикл после разгрузки недели 14: упражнения на мышцы, которым не хватало подходов */
+const NEW_CYCLE = new Date(2027, 0, 4);
+const NC_ADD = {A:[["ohp", ["latraise","ohext","curl"]]], B:[["lunge", ["seatcurl"]], ["facepull", ["latraise","calf"]]]};
+const ncList = w => NC_ADD[w].flatMap(([, ks]) => ks).filter(k => k !== "calf" || S.ncCalf !== false);
+function ncMissing(){ return ["A","B"].flatMap(w => NC_ADD[w].flatMap(([, ks]) => ks.filter(k => k !== "calf" && !progOf(w).includes(k)))); }
+const ncOpen = () => !S.cfg.ncDone && ncMissing().length > 0;
+const ncDue = () => ncOpen() && today() >= NEW_CYCLE && !isDeload(today()) && (!S.cfg.ncSnooze || iso(today()) >= S.cfg.ncSnooze);
+async function ncApply(){
+  let n = 0;
+  ["A","B"].forEach(w => {
+    const pr = progOf(w);
+    NC_ADD[w].forEach(([anchor, ks]) => {
+      let at = pr.indexOf(anchor); at = at < 0 ? Math.max(0, pr.length - 1) : at + 1;
+      ks.forEach(k => { if ((k === "calf" && S.ncCalf === false) || pr.includes(k)) return; pr.splice(at++, 0, k); n++; });
+    });
+    S.cfg.prog = Object.assign({}, S.cfg.prog, {[w]: pr});
+  });
+  S.cfg.ncDone = iso(today()); applyProgram(); await saveCfg(); return n;
+}
+function ncCard(){
+  const soon = today() < NEW_CYCLE, row = w => ncList(w).map(k => `<li>${EX[k].name} <span class="sub">${targetText(EX[k])}${EX[k].ss ? " · суперсет со следующим" : ""}</span></li>`).join("");
+  return `<div class="card nc"><span class="pill good">Новый цикл${soon ? ` · с ${dShort(NEW_CYCLE)}` : ""}</span>
+    <div style="margin-top:8px;font-size:14px">Добавим прямую работу мышцам, которым не хватало подходов: бицепс бедра (4,5 → 9 в неделю), средняя дельта (1,5 → 7,5), бицепс и трицепс.${soon ? " Лучше начать после разгрузки, но можно и сейчас." : ""}</div>
+    <div class="ncw"><b>A</b><ul>${row("A")}</ul></div><div class="ncw"><b>B</b><ul>${row("B")}</ul></div>
+    <button class="fdc ${S.ncCalf !== false ? "on" : ""}" data-a="nccalf" aria-pressed="${S.ncCalf !== false}"><i>${S.ncCalf !== false ? "✓" : ""}</i><span class="grow">Подъём на носки стоя<span class="sub">Икры сейчас получают 0 подходов. По желанию, +4 мин</span></span></button>
+    <div class="sub" style="font-size:12px;margin:6px 0 10px">Тренировка станет длиннее на 8–10 минут. Убрать любое упражнение можно здесь же, в программе.</div>
+    <div class="row"><button class="btn" data-a="ncok">Добавить</button>${soon ? `<button class="btn sec" data-a="ncskip">Не нужно</button>` : `<button class="btn sec" data-a="ncno">Позже</button>`}</div></div>`;
+}
 
 /* Калькулятор блинов и разминки */
 const PLATES = [25, 20, 15, 10, 5, 2.5, 1.25], BAR = 20;
@@ -710,7 +762,7 @@ const SCH = {
 };
 function scheme(k){
   const s = SCH[k]; if (!s) return "";
-  const pose = p => `<path d="${p.kit}" class="k"/>${p.guide ? `<path d="${p.guide}" class="g"/>` : ""}<circle cx="${p.head[0]}" cy="${p.head[1]}" r="11" class="h"/>${p.body.map(d => `<path d="${d}" class="b"/>`).join("")}${p.pl ? `<circle cx="${p.pl[0]}" cy="${p.pl[1]}" r="14" class="pl"/>` : ""}${p.db ? `<rect x="${p.db[0]-12}" y="${p.db[1]-4}" width="24" height="8" rx="3" class="pl"/>` : ""}`;
+  const pose = p => `<path d="${p.kit}" class="k"/>${p.guide ? `<path d="${p.guide}" class="g"/>` : ""}<circle cx="${p.head[0]}" cy="${p.head[1]}" r="11" class="h"/>${p.body.map(d => `<path d="${d}" class="b"/>`).join("")}${p.pl ? `<circle cx="${p.pl[0]}" cy="${p.pl[1]}" r="14" class="pl"/>` : ""}${p.db ? `<rect x="${p.db[0]-12}" y="${p.db[1]-4}" width="24" height="8" rx="3" class="pl"/>` : ""}${p.db2 ? `<rect x="${p.db2[0]-12}" y="${p.db2[1]-4}" width="24" height="8" rx="3" class="pl"/>` : ""}`;
   const lc = s.lbc || ["",""];
   return `<svg class="scheme" viewBox="70 18 480 232" role="img" aria-label="${EX[k].name}: схема выполнения">
     <defs><marker id="st-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--hint)"/></marker>
@@ -723,6 +775,26 @@ function scheme(k){
   </svg><ul class="cues">${s.c.map((c, i) => `<li><b>${i+1}</b><span>${c[2]}</span></li>`).join("")}</ul>`;
 }
 Object.assign(SCH, {
+  latraise:{a:{kit:"M84 208 H256",head:[172,54],db:[156,136],db2:[188,136],body:["M172 66 L172 138","M172 138 L162 208 M172 138 L182 208","M172 84 L158 130","M172 84 L186 130"]},
+    b:{kit:"M354 208 H526",head:[442,54],db:[390,90],db2:[494,90],body:["M442 66 L442 138","M442 138 L432 208 M442 138 L452 208","M442 84 L394 90","M442 84 L490 90"]},
+    mv:"M512 132 Q522 110 506 96",lb:["Старт","Верхняя точка"],
+    c:[[466,72,"До уровня плеч, не выше"],[442,112,"Корпус неподвижен"],[404,112,"Локти чуть согнуты"]]},
+  curl:{a:{kit:"M84 208 H256",head:[172,54],db:[170,142],body:["M170 66 L170 138 L172 174 L170 208 L194 208","M170 82 L170 136"]},
+    b:{kit:"M354 208 H526",head:[440,54],db:[462,86],body:["M440 66 L440 138 L442 174 L440 208 L464 208","M440 82 L440 120 L460 92"]},
+    mv:"M486 132 Q498 106 478 88",lb:["Старт","Верхняя точка"],
+    c:[[418,106,"Локоть прижат к корпусу"],[484,70,"Гантель до плеча"],[418,150,"Без раскачки"]]},
+  ohext:{a:{kit:"M84 208 H256 M96 24 V208 M98 196 L150 50",head:[176,56],db:[150,46],body:["M174 68 L174 138 L176 174 L174 208 L198 208","M174 84 L196 30 L156 44"]},
+    b:{kit:"M354 208 H526 M366 24 V208 M368 196 L448 26",head:[446,54],db:[452,24],body:["M444 66 L444 138 L446 174 L444 208 L468 208","M444 82 L450 46 L452 28"]},
+    mv:"M488 74 V36",lb:["Старт: руки за головой","Конечная точка"],
+    c:[[472,52,"Локти у головы, плечи неподвижны"],[480,22,"Разгибай до прямых рук"],[420,120,"Пресс напряжён, без прогиба"]]},
+  calf:{a:{kit:"M84 208 H256 M168 198 H220 V208 M168 198 V208",head:[172,42],body:["M170 54 L170 126 L172 164 L172 200 L192 194","M170 70 L170 122"]},
+    b:{kit:"M354 208 H526 M438 198 H490 V208 M438 198 V208",head:[442,30],body:["M440 42 L440 114 L442 152 L446 190 L462 198","M440 58 L440 110"]},
+    mv:"M412 158 V122",lb:["Пятки внизу","На носках"],
+    c:[[484,184,"Носок на краю платформы"],[418,92,"Колени прямые"],[466,136,"Пауза вверху и внизу"]]},
+  seatcurl:{a:{kit:"M84 208 H256 M112 150 H200 M156 150 V206 M112 150 V74 M166 134 H204",head:[130,70],pl:[246,158],body:["M126 82 L124 146 L196 146 L248 150"]},
+    b:{kit:"M354 208 H526 M382 150 H470 M426 150 V206 M382 150 V74 M436 134 H474",head:[400,70],pl:[458,196],body:["M396 82 L394 146 L466 146 L458 196"]},
+    mv:"M516 158 Q512 188 486 200",lb:["Ноги почти прямые","Согнуты до упора"],
+    c:[[454,128,"Валик плотно на бёдрах"],[486,186,"Сгибай до упора"],[404,108,"Спина прижата"]]},
   goblet:{a:{kit:"M84 208 H256",head:[172,54],db:[188,96],body:["M170 66 L170 138 L172 174 L170 208 L194 208","M170 84 L184 100 L186 92"]},
     b:{kit:"M354 208 H526",head:[452,92],db:[468,122],body:["M448 104 L418 170 L468 168 L446 208 L470 208","M446 114 L462 128 L466 118"]},
     mv:"M392 116 Q382 140 396 162",lb:["Старт","Нижняя точка"],
@@ -890,7 +962,8 @@ const MEALS = {
     ]},
 };
 const DAY_PLAN = [["06:30","Вода + креатин 3–5 г (банан — если падают силы)","0–100"],["08:30","Завтрак: шейк + еда","550–650"],["13:30","Обед","450–600"],["16:30","Перекус с белком","150–300"],["19:30","Ужин по тарелке","650–800"]];
-const PLAN_RATE = 0.5; // кг в неделю — пунктир на графике веса
+const PLAN_PCT = 0.005;  // темп снижения: 0,5% веса в неделю (пунктир на графике, коррекция калорий)
+const P_PER_KG = 2.0;    // белок, г на кг веса, когда цель белка считается от веса
 
 /* ================= ДАТЫ ================= */
 const pad = n => String(n).padStart(2, "0");
@@ -929,6 +1002,25 @@ const ls = {
   del(k){ try { localStorage.removeItem(k); } catch(e){ delete mem[k]; } },
   keys(){ try { return Object.keys(localStorage); } catch(e){ return Object.keys(mem); } }
 };
+/* Запасная копия в DeviceStorage (Bot API 9.0, до 5 МБ на пользователя): переживает очистку кеша webview.
+   Восстанавливается, только если нет связи и в телефоне не осталось локальной копии. */
+const Dev = {
+  ok: !!(inTG && tg.DeviceStorage && tg.isVersionAtLeast && tg.isVersionAtLeast("9.0")),
+  t: null,
+  snap(){
+    if (!this.ok) return; clearTimeout(this.t);
+    this.t = setTimeout(() => { const o = {}; Store.local().forEach(k => o[k] = ls.get(PFX + k)); try { tg.DeviceStorage.setItem("snap", JSON.stringify(o), () => {}); } catch(e){} }, 3000);
+  },
+  restore(){
+    return new Promise(res => {
+      if (!this.ok) return res(0);
+      const t = setTimeout(() => res(0), 3000);
+      try { tg.DeviceStorage.getItem("snap", (e, v) => { clearTimeout(t); if (e || !v) return res(0); let o, n = 0; try { o = JSON.parse(v); } catch(x){ return res(0); }
+        for (const k in o) if (o[k] != null && ls.get(PFX + k) == null){ ls.set(PFX + k, o[k]); n++; } res(n); }); }
+      catch(e){ clearTimeout(t); res(0); }
+    });
+  }
+};
 /* Работа без сети. В Telegram каждая запись сначала кладётся в телефон (копия + очередь отправки),
    потом уходит в облако. Нет связи — запись ждёт в очереди и отправляется, когда связь вернётся. */
 const OUTK = "gymq_outbox";
@@ -943,7 +1035,7 @@ const Store = {
     if (!this.cloud) return this.local();
     let ks;
     try { ks = await this.call("getKeys"); this.offline = false; }
-    catch(e){ this.offline = true; netBadge(); return this.local(); }
+    catch(e){ this.offline = true; netBadge(); if (!this.local().length && await Dev.restore()) toast("Данные восстановлены из копии в телефоне"); return this.local(); }
     const set = new Set(ks);
     this.local().forEach(k => { if (!set.has(k) && !(k in this.out)) ls.del(PFX + k); });   // удалено на другом устройстве
     for (const k in this.out){ if (this.out[k] == null) set.delete(k); else set.add(k); }
@@ -961,6 +1053,7 @@ const Store = {
   },
   async push(k, v){
     if (v == null) ls.del(PFX+k); else ls.set(PFX+k, v);
+    Dev.snap();
     if (!this.cloud) return;
     this.out[k] = v; this.saveOut();
     try { await (v == null ? this.call("removeItem", k) : this.call("setItem", k, v)); if (this.out[k] === v){ delete this.out[k]; } this.offline = false; this.saveOut(); if (Object.keys(this.out).length) this.flush(); }
@@ -995,7 +1088,7 @@ setInterval(() => { if (Object.keys(Store.out).length) Store.flush(); }, 20000);
 
 /* days: {"2026-09-28": {w:"A", done:true, ex:{bench:{wt:62.5, r:[8,8,8]}}}}
    body: {"2026-09-28": {w:90, t:98}} (w — вес, t — талия) */
-const S = { ck:{}, pseg:"train", food:{}, my:[], sets:[], freq:{}, fdate:today(), fq:"", fmeal:null, fres:[], offRes:null, offQ:"", meal:"breakfast", cfg:{theme:"violet"}, days:{}, body:{}, view:"today", cur:today(), override:null, prog:"bench", moreTab:"prog", sheet:null };
+const S = { ck:{}, fc:{}, pseg:"train", food:{}, my:[], sets:[], freq:{}, fdate:today(), fq:"", fmeal:null, fres:[], offRes:null, offQ:"", meal:"breakfast", cfg:{theme:"violet"}, days:{}, body:{}, view:"today", cur:today(), override:null, prog:"bench", moreTab:"prog", sheet:null };
 /* Хранение пачками: тренировки — по месяцам (wm_YYYYMM), еда — по неделям (fw_YYYYMMDD, понедельник),
    тело — по месяцам (b_YYYYMM). Длинное значение делится на части base, base_1, base_2… (лимит 4096 символов). */
 const CHUNK = 3800;
@@ -1012,8 +1105,9 @@ async function putChunked(base, txt){
 }
 async function loadAll(){
   const all = await Store.keys();
-  const vals = await Store.getMany(all.filter(k => /^(wm|fw|b|d|f)_\d+(_\d+)?$/.test(k) || k === "cfg" || /^my_\d+$/.test(k) || /^st(_\d+)?$/.test(k)));
+  const vals = await Store.getMany(all.filter(k => /^(wm|fw|b|d|f)_\d+(_\d+)?$/.test(k) || k === "cfg" || k === "fc" || /^my_\d+$/.test(k) || /^st(_\d+)?$/.test(k)));
   if (vals.cfg){ try { Object.assign(S.cfg, JSON.parse(vals.cfg)); } catch(e){} }
+  if (vals.fc){ try { S.fc = JSON.parse(vals.fc) || {}; } catch(e){} }
   const myk = Object.keys(vals).filter(k => /^my_\d+$/.test(k)).sort((a, b) => +a.slice(3) - +b.slice(3));
   S.myChunks = myk.length;
   if (myk.length){ try { S.my = JSON.parse(myk.map(k => vals[k] || "").join("")); } catch(e){ S.my = []; } }
@@ -1072,7 +1166,8 @@ async function saveBodyMonth(ym){
 }
 async function wipeAll(){
   const all = await Store.keys();
-  for (const k of all) if (/^(wm|fw|b|d|f)_\d+(_\d+)?$/.test(k)) await Store.del(k);
+  for (const k of all) if (/^(wm|fw|b|d|f)_\d+(_\d+)?$/.test(k) || k === "fc") await Store.del(k);
+  S.fc = {};
   S.ck = {};
 }
 function backupDue(){
@@ -1124,8 +1219,8 @@ function gapState(key, beforeDs){
 function suggest(key, beforeDs, deload){
   const e = EX[key], last = lastEntry(key, beforeDs, true) || lastEntry(key, beforeDs);
   if (!last || e.kind !== "w" || last.wt == null) return null;
-  const hi = allHi(key, last.r), up = hi && last.rir !== 0, t = up ? last.wt + e.step : last.wt;
-  const base = {wt: deload ? deloadW(t) : t, up, hold: hi && last.rir === 0};
+  const hi = allHi(key, last.r), up = hi && (last.rir !== 0 || ISO.has(key)), t = up ? last.wt + e.step : last.wt;
+  const base = {wt: deload ? deloadW(t) : t, up, hold: hi && !up};
   const gs = beforeDs && gapState(key, beforeDs);
   if (!gs || gs.pre == null) return base;
   if (gs.s === 0){
@@ -1149,7 +1244,7 @@ function adviceText(key, wt, r, deload, rir){
   const e = EX[key];
   if (deload) return "Разгрузочная неделя — прогрессию не считаем.";
   const up = allHi(key, r);
-  if (e.kind === "w" && up && rir === 0) return `Максимум, но на пределе → закрепи ${fmt(wt)} кг ещё раз`;
+  if (e.kind === "w" && up && rir === 0 && !ISO.has(key)) return `Максимум, но на пределе → закрепи ${fmt(wt)} кг ещё раз`;
   if (!up && rir === 3) return `Запас большой → в следующий раз добери до ${e.sets}×${e.hi}`;
   if (e.kind === "w") return up ? `Все подходы на максимуме → в следующий раз ${fmt(wt + e.step)} кг` : `Оставь ${fmt(wt)} кг, добирай до ${e.sets}×${e.hi}`;
   if (e.kind === "t") return up ? "Держишь максимум → добавь 5 с" : `Цель: ${e.sets}×${e.hi} с`;
@@ -1214,7 +1309,15 @@ function weekStreak(){
   while (m >= START && sessionsIn(m, addDays(m,6)) >= 3){ n++; m = addDays(m, -7); }
   return n;
 }
-const planWeight = d => diffDays(d, START) < 0 ? null : +(START_WEIGHT - PLAN_RATE * diffDays(d, START) / 7).toFixed(2);
+const planWeight = d => diffDays(d, START) < 0 ? null : +(START_WEIGHT * Math.pow(1 - PLAN_PCT, diffDays(d, START) / 7)).toFixed(2);
+/* Вес для расчётов недели: среднее за 7 дней до понедельника — цифры не скачут внутри недели */
+function wRef(){
+  const mon = mondayOf(today()), a = bodyAvg("w", addDays(mon, -7), addDays(mon, -1));
+  if (a.avg) return a.avg;
+  const l = lastBody("w"); return l ? l.v : START_WEIGHT;
+}
+const planRate = () => +(PLAN_PCT * wRef()).toFixed(2);  // кг в неделю
+const planDef = () => Math.round(planRate() * 7700 / 7 / 10) * 10; // дефицит, ккал в день
 function applyTheme(){
   const t = THEMES.find(x => x[0] === S.cfg.theme) || THEMES[1], st = document.documentElement.style;
   if (t[2]){ st.setProperty("--accent", t[2]); st.setProperty("--link", t[2]); st.setProperty("--accent-text", "#fff"); }
@@ -2466,7 +2569,14 @@ const r1 = x => Math.round(x * 10) / 10;
 const n1 = x => fmt(r1(x));
 const MEAL_ACC = ["завтрак","обед","перекус","ужин"];
 function curMeal(){ return S.fmeal != null && Date.now() - (S.fmealAt || 0) < 30 * 60e3 ? S.fmeal : autoMeal(); }
-const kbju = () => Object.assign({}, KBJU_DEF, S.cfg.kbju || {});
+/* Цели на день. Белок по умолчанию — 2,0 г/кг веса, углеводы — остаток калорий.
+   d — дата: в разгрузочную неделю с включённой «неделей на поддержке» калории = поддержка */
+const kbju = d => {
+  const T = Object.assign({}, KBJU_DEF, S.cfg.kbju || {}), cOf = () => Math.max(0, Math.round((T.k - T.p * 4 - T.f * 9) / 4));
+  if (S.cfg.pAuto !== false){ T.p = Math.round(P_PER_KG * wRef() / 5) * 5; T.c = cOf(); T.pAuto = true; }
+  if (d && S.cfg.dbreak && isDeload(d)){ const est = tdeeEstimate(); if (est.tdee){ T.k = Math.round(est.tdee / 50) * 50; T.c = cOf(); T.dbreak = true; } }
+  return T;
+};
 function entryTotals(e){ const m = e.g != null ? e.g / 100 : (e.q || 1); return e.b.map(x => x * m); }
 function dayTotals(ds){
   const t = [0,0,0,0];
@@ -2590,14 +2700,25 @@ function frequent(){
   }
   return out;
 }
+/* Полный ли день записей еды: отметка вручную, иначе авто — 3+ приёма пищи и от 1000 ккал */
+const dayAuto = ds => new Set((S.food[ds] || []).map(e => e.m)).size >= 3 && dayTotals(ds)[0] >= 1000;
+function dayComplete(ds){ const f = S.fc[ds]; return f === 1 ? dayTotals(ds)[0] >= 600 : f === 0 ? false : dayAuto(ds); }
+async function saveFc(){
+  const lim = iso(addDays(today(), -90));
+  for (const ds in S.fc) if (ds < lim) delete S.fc[ds];
+  try { await Store.set("fc", JSON.stringify(S.fc)); } catch(e){}
+}
 function tdeeEstimate(){
   const t = today(), from = addDays(t, -28);
-  const days = Object.keys(S.food).filter(ds => ds >= iso(from) && ds < iso(t)).map(ds => dayTotals(ds)[0]).filter(k => k >= 1000);
+  const days = Object.keys(S.food).filter(ds => ds >= iso(from) && ds < iso(t) && dayComplete(ds)).map(ds => dayTotals(ds)[0]);
   const ws = Object.keys(S.body).filter(ds => ds >= iso(from) && S.body[ds].w != null).sort();
   if (days.length < 10 || ws.length < 6) return {need: Math.max(0, 10 - days.length), wneed: Math.max(0, 6 - ws.length)};
   const xs = ws.map(ds => diffDays(fromIso(ds), from)), ys = ws.map(ds => S.body[ds].w);
-  const mx = xs.reduce((a, b) => a + b, 0) / xs.length, my = ys.reduce((a, b) => a + b, 0) / ys.length;
-  const slope = xs.reduce((s, x, i) => s + (x - mx) * (ys[i] - my), 0) / xs.reduce((s, x) => s + (x - mx) ** 2, 0);
+  /* Наклон по Тейлу — Сену: медиана наклонов всех пар. Один «водяной» скачок веса его почти не двигает */
+  const sl = [];
+  for (let i = 0; i < xs.length; i++) for (let j = i + 1; j < xs.length; j++) if (xs[j] !== xs[i]) sl.push((ys[j] - ys[i]) / (xs[j] - xs[i]));
+  sl.sort((a, b) => a - b);
+  const h2 = sl.length >> 1, slope = !sl.length ? 0 : sl.length % 2 ? sl[h2] : (sl[h2 - 1] + sl[h2]) / 2;
   const avg = days.reduce((a, b) => a + b, 0) / days.length;
   return {tdee: Math.round((avg - slope * 7700) / 10) * 10, avg: Math.round(avg), n: days.length, rate: slope * 7};
 }
@@ -2609,7 +2730,7 @@ function bar(label, val, goal, cls){
     <div class="mb-track"><i class="${cls}" style="width:${pct}%"></i></div></div>`;
 }
 function vFood(){
-  const d = S.fdate, ds = iso(d), isToday = ds === iso(today()), T = kbju();
+  const d = S.fdate, ds = iso(d), isToday = ds === iso(today()), T = kbju(d);
   const tot = dayTotals(ds), list = S.food[ds] || [];
   const C = 2 * Math.PI * 44, left = Math.round(T.k - tot[0]);
   const title = isToday ? "Сегодня" : (diffDays(d, today()) === -1 ? "Вчера" : `${WD_FULL[wday(d)]}`);
@@ -2638,6 +2759,11 @@ function vFood(){
       ${items.map(([e, i]) => { const t = entryTotals(e); return `<button class="fitem" data-a="fedit" data-i="${i}"><span class="grow"><span class="fn">${esc(e.n)}</span><span class="fq">${e.g != null ? `${n1(e.g)} г` : `${n1(e.q || 1)} порц.`} · Б ${n1(t[1])} Ж ${n1(t[2])} У ${n1(t[3])}</span></span><b>${Math.round(t[0])}<small>ккал</small></b></button>`; }).join("")}
 </div>`;
   });
+  if (list.length){
+    const f = S.fc[ds], c = dayComplete(ds);
+    h += `<button class="fdc ${c ? "on" : ""}" data-a="fdc" aria-pressed="${c}"><i>${c ? "✓" : ""}</i><span class="grow">День записан полностью<span class="sub">${c ? "Учитывается" : "Не учитывается"} в расчёте поддержки${f == null ? " · определено автоматически" : ""}</span></span></button>`;
+  }
+  if (T.dbreak) h += `<div class="note">Разгрузочная неделя на поддержке: цель ${T.k} ккал вместо обычной. Со следующей недели — снова дефицит.</div>`;
   h += foodWeek();
   h += foodIdeas();
   return h;
@@ -2694,7 +2820,7 @@ function foodWeek(){
   h += `<div class="card"><b>Твоя реальная поддержка</b><div style="margin-top:6px;font-size:14px">`;
   if (est.tdee){
     h += `≈ <b>${est.tdee} ккал</b> в день — по ${est.n} дням записей и динамике веса (${est.rate > 0 ? "+" : ""}${fmt(est.rate.toFixed(2))} кг/нед).<br>
-      <span class="sub">Для −0,5 кг/нед: ~${est.tdee - 550} ккал. Сейчас цель ${T.k} — поменять можно в «Ещё → Настройки».</span>`;
+      <span class="sub">Для −0,5% веса в неделю (≈${fmt(planRate())} кг): ~${est.tdee - planDef()} ккал. Сейчас цель ${T.k} — поменять можно в «Ещё → Настройки».</span>`;
   } else {
     h += `<span class="sub">Посчитается по твоим данным, а не по формуле: нужно ещё ${est.need ? `${est.need} дн. полных записей еды` : ""}${est.need && est.wneed ? " и " : ""}${est.wneed ? `${est.wneed} взвешиваний` : ""} за 4 недели.</span>`;
   }
@@ -2750,7 +2876,8 @@ function calAdj(){
   const est = tdeeEstimate(); if (!est.tdee) return null;
   const T = kbju(), wk = iso(mondayOf(today()));
   if (S.cfg.adjWk === wk) return null;
-  const want = Math.round((est.tdee - Math.round(PLAN_RATE * 7700 / 7)) / 50) * 50;
+  if (S.cfg.dbreak && isDeload(today())) return null;
+  const want = Math.round((est.tdee - planDef()) / 50) * 50;
   const k = Math.max(1700, Math.min(T.k + 250, Math.max(T.k - 250, want)));
   return Math.abs(k - T.k) >= 100 ? {k, diff: k - T.k, est, wk} : null;
 }
@@ -2758,7 +2885,7 @@ function adjCard(){
   const x = calAdj(); if (!x) return "";
   return `<div class="card adj"><span class="pill warn">Коррекция на неделю</span>
     <div style="margin-top:8px;font-size:14px">Темп ${sgn(x.est.rate)} кг/нед при ${x.est.avg.toLocaleString("ru-RU")} ккал в среднем. Реальная поддержка ≈ ${x.est.tdee.toLocaleString("ru-RU")} ккал.
-    Для −${fmt(PLAN_RATE)} кг/нед предлагаю <b>${x.k.toLocaleString("ru-RU")} ккал</b> (${x.diff > 0 ? "+" : "−"}${Math.abs(x.diff)}).</div>
+    Для −0,5% веса в неделю (≈${fmt(planRate())} кг) предлагаю <b>${x.k.toLocaleString("ru-RU")} ккал</b> (${x.diff > 0 ? "+" : "−"}${Math.abs(x.diff)}).</div>
     <div class="row"><button class="btn" data-a="adjok">Применить</button><button class="btn sec" data-a="adjno">Не сейчас</button></div></div>`;
 }
 function openMealMenu(m){
@@ -2905,11 +3032,12 @@ function cpReport(){
     const a = e1x(l[0]), b = e1x(l[l.length - 1]); return {k, a: l[0], b: l[l.length - 1], pct: Math.round((b - a) / a * 100)};
   }).filter(Boolean).sort((x, y) => y.pct - x.pct);
   let verdict, cls;
+  const wN = a1 ?? a0, lo = 0.0035 * wN, hi = 0.009 * wN, band = `(−${f1(0.004 * wN)}…−${f1(0.008 * wN)}, это 0,4–0,8% веса)`;
   if (loss == null){ verdict = "Мало замеров веса, чтобы оценить темп. Взвешивайся каждое утро — к следующему замеру будет точная картина."; cls = "muted"; }
-  else if (loss < 0.3 && dWaist != null && dWaist <= -1){ verdict = `Вес почти стоит (−${f1(loss)} кг/нед), но талия ${sgn(dWaist)} см: жир уходит, мышцы растут. Можно ничего не менять или срезать 100–150 ккал.`; cls = "good"; }
-  else if (loss < 0.3){ verdict = `Темп −${f1(Math.max(loss, 0))} кг/нед — медленнее плана (−0,4…−0,7). Срежь 150–200 ккал или добавь 2–3 тыс. шагов в день.`; cls = "warn"; }
-  else if (loss > 0.8){ verdict = `Темп −${f1(loss)} кг/нед — быстрее плана. Есть риск терять мышцы и силу: добавь 150–200 ккал.`; cls = "warn"; }
-  else { verdict = `Темп −${f1(loss)} кг/нед — точно в плане (−0,4…−0,7). Ничего не меняй.`; cls = "good"; }
+  else if (loss < lo && dWaist != null && dWaist <= -1){ verdict = `Вес почти стоит (−${f1(loss)} кг/нед), но талия ${sgn(dWaist)} см: жир уходит, мышцы растут. Можно ничего не менять или срезать 100–150 ккал.`; cls = "good"; }
+  else if (loss < lo){ verdict = `Темп −${f1(Math.max(loss, 0))} кг/нед — медленнее плана ${band}. Срежь 150–200 ккал или добавь 2–3 тыс. шагов в день.`; cls = "warn"; }
+  else if (loss > hi){ verdict = `Темп −${f1(loss)} кг/нед — быстрее плана. Есть риск терять мышцы и силу: добавь 150–200 ккал.`; cls = "warn"; }
+  else { verdict = `Темп −${f1(loss)} кг/нед — точно в плане ${band}. Ничего не меняй.`; cls = "good"; }
   const extra = [];
   if (planned && done / planned < 0.8) extra.push(`Тренировок ${done} из ${planned} — регулярность сейчас главный резерв.`);
   if (fdays / fspan < 0.6) extra.push(`Еда записана ${fdays} из ${fspan} дней — оценка калорий неточная.`);
@@ -3220,7 +3348,8 @@ function weekSummary(mon){
   const prs = [];
   Object.keys(S.days).filter(ds => ds >= iso(mon) && ds <= iso(end)).forEach(ds => Object.keys(S.days[ds].ex || {}).forEach(k => { if (EX[k] && isPR(k, ds)) prs.push(EX[k].name); }));
   const cd = Object.keys(S.days).filter(ds => ds >= iso(mon) && ds <= iso(end) && S.days[ds].cardio).map(ds => S.days[ds].cardio);
-  return {n, avgK, avgP, dw, w: w1.avg, prs, T, days: fd.length, cn: cd.length, cmin: cd.reduce((a, c) => a + (c.min || 0), 0)};
+  const sl = bodyAvg("sl", mon, end);
+  return {n, avgK, avgP, dw, w: w1.avg, prs, T, days: fd.length, cn: cd.length, cmin: cd.reduce((a, c) => a + (c.min || 0), 0), sl: sl.n ? sl.avg : null};
 }
 const sgn = n => (n > 0 ? "+" : "") + f1(n);
 /* «88,4», «88.4», «88 4» и «884» → 88,4 кг */
@@ -3249,6 +3378,7 @@ function summaryCard(mon, title, nav){
       ${cell(s.avgP ? s.avgP + " г" : "—", "белка в день", s.avgP && s.avgP < s.T.p * 0.85 ? "warn" : "")}
       ${cell(s.dw != null ? sgn(s.dw) : "—", "кг за неделю", s.dw != null && s.dw <= -0.2 && s.dw >= -1 ? "good" : "")}
     </div>
+    ${s.sl != null ? `<div class="sub" style="font-size:13px;margin-top:8px">☾ Сон в среднем ${f1(s.sl)} ч${s.sl < 7 ? " — меньше 7 ч" : ""}</div>` : ""}
     ${s.cn ? `<div class="sub" style="font-size:13px;margin-top:8px">${ic("heart")} Кардио: ${s.cn} раз, ${s.cmin} мин</div>` : ""}
     ${s.prs.length ? `<div class="sub" style="font-size:13px;margin-top:8px">${ic("trophy")} Рекорды: ${[...new Set(s.prs)].join(", ")}</div>` : ""}</div>`;
 }
@@ -3272,19 +3402,21 @@ function homeSummary(compact){
 function importantSlot(compact){
   if (cpDue()){ const wk = Math.max(1, Math.round(diffDays(today(), START) / 7));
     return `<button class="banner cp" data-a="cpopen"><span>${ic("ruler")}</span><span class="grow"><b>Контрольный замер · ${wk} ${wk % 10 === 1 && wk % 100 !== 11 ? "неделя" : [2,3,4].includes(wk % 10) && ![12,13,14].includes(wk % 100) ? "недели" : "недель"}</b><span class="sub">Вес, 4 обхвата и итог — 2 минуты</span></span><span class="chev">›</span></button>`; }
+  if (ncDue()) return `<button class="banner nc" data-a="ncgo"><span>${ic("bolt")}</span><span class="grow"><b>Новый цикл: +${ncMissing().length + (S.ncCalf === false ? 0 : 1)} упражнения</b><span class="sub">Бицепс бедра, плечи, руки · посмотреть и добавить</span></span><span class="chev">›</span></button>`;
   const due = backupDue();
   if (due) return `<button class="banner" data-a="gobackup"><span>${ic("save")}</span><span class="grow"><b>Сделай резервную копию</b><span class="sub">${due > 0 ? `Последняя была ${due} дн. назад` : "Ещё ни разу не делал"} · 10 секунд</span></span><span class="chev">›</span></button>`;
   return adjCard() || homeSummary(compact);
 }
 /* День тренировки: вес и калории одной строкой, чтобы тренировка была выше */
 function homeCompact(){
-  const t = today(), ds = iso(t), T = kbju(), tot = dayTotals(ds), bw = S.body[ds] && S.body[ds].w;
-  return `<div class="card qline">
+  const t = today(), ds = iso(t), T = kbju(t), tot = dayTotals(ds), bw = S.body[ds] && S.body[ds].w;
+  const sl = S.cfg.sleep ? (S.body[ds] || {}).sl : undefined;
+  return `<div class="card qline ${S.cfg.sleep ? "q3" : ""}">
     <button class="qhalf ${bw ? "" : "todo"}" data-a="${bw ? "wedit" : "wopen"}">${bw ? `<b>${fmt(bw)} кг</b><span>вес сегодня</span>` : `<b>＋ Вес</b><span>ещё не записан</span>`}</button>
-    <button class="qhalf" data-a="tab" data-v="food"><b>${Math.round(tot[0])} <span style="font-size:13px;font-weight:500">/ ${T.k}</span></b><span>ккал · Б ${Math.round(tot[1])}/${T.p}</span></button></div>`;
+    <button class="qhalf" data-a="tab" data-v="food"><b>${Math.round(tot[0])} <span style="font-size:13px;font-weight:500">/ ${T.k}</span></b><span>ккал · Б ${Math.round(tot[1])}/${T.p}</span></button>${S.cfg.sleep ? `<button class="qhalf ${sl != null ? "" : "todo"}" data-a="slopen">${sl != null ? `<b>${fmt(sl)} ч</b><span>сон</span>` : `<b>＋ Сон</b><span>не записан</span>`}</button>` : ""}</div>`;
 }
 function homeTop(){
-  const t = today(), ds = iso(t), T = kbju(), tot = dayTotals(ds);
+  const t = today(), ds = iso(t), T = kbju(t), tot = dayTotals(ds);
   const bw = S.body[ds] && S.body[ds].w, lw = lastBody("w"), a7 = bodyAvg("w", addDays(t, -6), t), p7 = bodyAvg("w", addDays(t, -13), addDays(t, -7));
   const C = 2 * Math.PI * 20, left = Math.round(T.k - tot[0]);
   let h = "";
@@ -3295,6 +3427,8 @@ function homeTop(){
       ${bw ? `<div class="grow"><b data-count="${bw}" data-dec="1" data-ck="w">${fmt(bw)}</b> <span class="sub">кг</span>${wsub ? `<span class="sub qsub">${wsub}</span>` : ""}</div><button class="qbtn ghost" data-a="wedit">Изменить</button>`
            : `<div class="grow"><span class="sub">Вес сегодня, кг</span></div><input id="qW" class="qwin" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="${fmt(lw ? lw.v : START_WEIGHT)}" aria-label="Вес сегодня, кг"><button class="qbtn" data-a="qwsave" aria-label="Сохранить вес">✓</button>`}
     </div>
+    ${S.cfg.sleep ? `<div class="qrow"><span class="qic">☾</span>${S.body[ds] && S.body[ds].sl != null && !S.slEdit ? `<div class="grow"><b>${fmt(S.body[ds].sl)}</b> <span class="sub">ч сна</span>${S.body[ds].sl < 7 ? `<span class="sub qsub">Меньше 7 ч — мышцы на дефиците сохраняются хуже</span>` : ""}</div><button class="qbtn ghost" data-a="sledit">Изменить</button>`
+      : `<div class="grow"><span class="sub">Сон ночью, ч</span></div><input id="qS" class="qwin" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="7,5" value="${S.body[ds] && S.body[ds].sl != null ? fmt(S.body[ds].sl) : ""}" aria-label="Сон, часов"><button class="qbtn" data-a="slsave" aria-label="Сохранить сон">✓</button>`}</div>` : ""}
     <div class="qrow" data-a="tab" data-v="food">
       <div class="mring"><svg viewBox="0 0 48 48"><circle class="track" cx="24" cy="24" r="20"/><circle class="val ${left < 0 ? "over" : ""}" style="--c:${C}" cx="24" cy="24" r="20" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - Math.min(1, tot[0] / T.k))}"/></svg></div>
       <div class="grow"><b data-count="${Math.round(tot[0])}" data-ck="kcal">${Math.round(tot[0])}</b> <span class="sub">/ ${T.k} ккал</span>
@@ -3361,10 +3495,11 @@ function vToday(){
   else if (!doneN) h += `<div class="note">Разминка 8–10 мин: кардио и суставы. Подходы — в «Блины и разминка».</div>`;
   list.forEach((k, i) => {
     const e = EX[k], cur = logged[k], sug = suggest(k, ds, deload), {last, lbl} = shownLast(k, ds, deload), orig = WORKOUTS[w][i];
+    const ssNext = e.ss && list[i + 1] === e.ss, ssPrev = i > 0 && EX[list[i - 1]] && EX[list[i - 1]].ss === k;
     h += `<div class="card exc"><button class="ex" data-a="open" data-k="${k}" data-o="${orig}">
       <div class="num ${cur ? "done" : ""}">${i+1}</div>
-      <div class="grow"><div class="ex-name">${e.name}${k !== orig ? ` <span class="tag">замена</span>` : ""}</div>
-        <div class="ex-meta">${targetText(e, deload)} · отдых ${e.rest}</div>
+      <div class="grow"><div class="ex-name">${e.name}${k !== orig ? ` <span class="tag">замена</span>` : ""}${ssNext ? ` <span class="tag">суперсет ↓</span>` : ssPrev ? ` <span class="tag">суперсет ↑</span>` : ""}</div>
+        <div class="ex-meta">${targetText(e, deload)} · ${ssNext ? "без отдыха → следующее" : `отдых ${e.rest}${ssPrev ? " после пары" : ""}`}</div>
         ${cur ? `<div class="ex-last"><b>Сделано: ${entryText(k, cur)}</b>${isPR(k, ds) ? ` <span class="pill warn">${ic("trophy")} рекорд</span>` : ""}</div>`
               : last ? `<div class="ex-last"><span class="sub">${lbl}</span> ${entryText(k, last)}${sug ? ` <span class="pill ${sug.gap && !sug.ret ? "warn" : sug.up && !deload ? "good" : ""}">${sug.gap && !sug.ret ? (sug.gap.cut ? "↓ " : "= ") : sug.up && !deload ? "↑ " : ""}${fmt(sug.wt)} кг</span>` : ""}${sug && sug.gap ? ` <span class="pill muted">${sug.gap.s ? `возврат ${sug.gap.s}/${sug.gap.n}` : `перерыв ${sug.gap.g} дн.`}</span>` : ""}${!deload && plateau(k) ? ` <span class="pill warn">плато</span>` : ""}</div>`
                      : `<div class="ex-last"><span class="sub">Ещё не делал</span>${e.kind === "w" && e.def ? ` <span class="pill muted">старт ~${fmt(e.def)} кг</span>` : ""}</div>`}
@@ -3476,7 +3611,7 @@ function bodyBlock(){
   }
   let planTxt = "";
   const pw = planWeight(t);
-  if (a7.avg && pw != null){ const g = a7.avg - pw; planTxt = Math.abs(g) < 0.15 ? "Идёшь точно по плану −0,5 кг/нед." : g < 0 ? `Опережаешь план на ${f1(Math.abs(g))} кг.` : `Отстаёшь от плана на ${f1(g)} кг (план сегодня ${f1(pw)} кг).`; }
+  if (a7.avg && pw != null){ const g = a7.avg - pw; planTxt = Math.abs(g) < 0.15 ? "Идёшь точно по плану −0,5% веса в неделю." : g < 0 ? `Опережаешь план на ${f1(Math.abs(g))} кг.` : `Отстаёшь от плана на ${f1(g)} кг (план сегодня ${f1(pw)} кг).`; }
   const sel = S.bodyDate || iso(t), cur = S.body[sel] || {};
   const wVal = cur.w ?? (lw ? lw.v : START_WEIGHT);
   const gRows = GIRTHS.map(([f, n]) => { const l = lastBody(f), fi = firstBody(f); return l ? `<tr><td>${n}</td><td>${fmt(l.v)} см${fi && fi.ds !== l.ds ? ` <span class="sub">(${l.v - fi.v > 0 ? "+" : ""}${f1(l.v - fi.v)})</span>` : ""}</td></tr>` : ""; }).join("");
@@ -3485,7 +3620,7 @@ function bodyBlock(){
     <div class="stat"><b>${a7.avg ? (a7.avg-START_WEIGHT>0?"+":"") + f1(a7.avg-START_WEIGHT) : "—"}</b><span>кг от старта (${START_WEIGHT})</span></div></div>
   <div class="card"><span class="pill ${cls}">${cls === "good" ? "Всё по плану" : cls === "warn" ? "Скорректируй" : "Совет"}</span><div style="margin-top:8px;font-size:14px">${adv}</div>${planTxt ? `<div class="sub" style="margin-top:6px;font-size:13px">${planTxt}</div>` : ""}</div>
   <div class="card"><b>Вес тела</b><div class="chart"><canvas id="cBody"></canvas></div>
-    <div class="sub" style="font-size:12px;margin-top:6px">Точки — замеры · линия — среднее за 7 дней · пунктир — план −0,5 кг/нед</div></div>
+    <div class="sub" style="font-size:12px;margin-top:6px">Точки — замеры · линия — среднее за 7 дней · пунктир — план −0,5% веса в неделю</div></div>
   ${gRows ? `<div class="card"><b>Обхваты</b><table style="margin-top:6px">${gRows}</table><div class="sub" style="font-size:12px;margin-top:6px">В скобках — изменение с первого замера</div></div>` : ""}
   <h2 id="bform">Записать замер</h2>
   <div class="card">
@@ -3510,6 +3645,7 @@ function vMore(){
   if (!tabs.some(x => x[0] === S.moreTab)) S.moreTab = "prog";
   let h = `<h1>Ещё</h1><div style="height:10px"></div><div class="seg">${tabs.map(([k,n]) => `<button data-a="more" data-v="${k}" class="${S.moreTab===k?"on":""}">${n}</button>`).join("")}</div><div style="height:6px"></div>`;
   if (S.moreTab === "prog"){
+    if (ncOpen()) h += ncCard();
     ["A","B"].forEach(w => {
       h += `<h2>Тренировка ${w}</h2><div class="card">${WORKOUTS[w].map((k, i) => `<div class="prow">
         <button class="grow ptext" data-a="pedit" data-w="${w}" data-i="${i}"><b>${i+1}. ${EX[k].name}</b><span class="sub">${targetText(EX[k])} · отдых ${EX[k].rest}</span></button>
@@ -3528,11 +3664,16 @@ function vMore(){
   }
   if (S.moreTab === "data"){
     const T = kbju();
-    h += `<h2>Цели КБЖУ на день</h2><div class="card"><div class="kb4">${[["tk","Ккал",T.k],["tp","Белки, г",T.p],["tf","Жиры, г",T.f],["tc","Углев., г",T.c]].map(([id, l, v]) => `<label>${l}<input id="${id}" class="tinp" inputmode="numeric" value="${v}"></label>`).join("")}</div>
+    h += `<h2>Цели КБЖУ на день</h2><div class="card"><div class="kb4">${[["tk","Ккал",T.k],["tp","Белки, г",T.p],["tf","Жиры, г",T.f],["tc","Углев., г",T.c]].map(([id, l, v]) => `<label>${l}<input id="${id}" class="tinp" inputmode="numeric" value="${v}"${T.pAuto && (id === "tp" || id === "tc") ? " readonly" : ""}></label>`).join("")}</div>
+      <button class="fdc ${T.pAuto ? "on" : ""}" data-a="pauto" aria-pressed="${!!T.pAuto}"><i>${T.pAuto ? "✓" : ""}</i><span class="grow">Белок от веса: ${P_PER_KG.toFixed(1).replace(".", ",")} г/кг<span class="sub">${T.pAuto ? `Сейчас ${T.p} г при весе ${f1(wRef())} кг. Пересчёт по понедельникам, углеводы — остаток калорий` : "Выключено: белок и углеводы — как ты ввёл"}</span></span></button>
       <div class="row" style="gap:8px;margin-top:10px"><button class="btn sec" data-a="kbsave">Сохранить</button><button class="btn sec" data-a="kbauto" style="flex:none;width:auto;padding:14px 16px">По калориям</button></div>
       <div class="sub" style="font-size:12px;margin-top:8px">«По калориям» пересчитает углеводы: остаток после белка и жиров.</div></div>
       <h2>Мои продукты</h2><div class="card">${S.my.length ? S.my.map((x, i) => `<div class="myrow"><span class="grow">${esc(x.n)}<span class="sub" style="display:block;font-size:12px">${x.brand ? esc(x.brand) + " · " : ""}${Math.round(x.b[0])} ккал · Б ${n1(x.b[1])} Ж ${n1(x.b[2])} У ${n1(x.b[3])} на 100 г${x.rec ? ` · блюдо из ${x.rec.items.length} ингр.` : ""}</span></span>${x.rec ? `<button data-a="recedit" data-i="${i}" aria-label="Изменить блюдо">✎</button>` : ""}<button data-a="mydel" data-i="${i}" aria-label="Удалить">×</button></div>`).join("") : `<div class="sub" style="font-size:13px">Пока пусто. Сюда попадают продукты, добавленные по этикетке, и найденные в Open Food Facts.</div>`}<button class="linkbtn" data-a="recnew" style="text-align:center">＋ Блюдо из ингредиентов</button></div>`;
     h += `<h2>Мои наборы</h2><div class="card">${S.sets.length ? S.sets.map((st, i) => `<div class="myrow"><span class="grow">${esc(st.n)}<span class="sub" style="display:block;font-size:12px">${MEAL_NAMES[st.m]} · ${st.items.length} поз. · ${setKcal(st)} ккал</span></span><button data-a="setdel" data-i="${i}" aria-label="Удалить">×</button></div>`).join("") : `<div class="sub" style="font-size:13px">Пока пусто. Нажми ☆ у приёма пищи в «Еде», чтобы сохранить его как набор.</div>`}</div>`;
+    h += `<h2>Опции</h2><div class="card">
+      <button class="fdc ${S.cfg.dbreak ? "on" : ""}" data-a="optdb" aria-pressed="${!!S.cfg.dbreak}"><i>${S.cfg.dbreak ? "✓" : ""}</i><span class="grow">Разгрузочная неделя на поддержке<span class="sub">Цель калорий = твоя реальная поддержка. Меньше голода, похудение на неделю дольше</span></span></button>
+      <button class="fdc ${S.cfg.sleep ? "on" : ""}" data-a="optsl" aria-pressed="${!!S.cfg.sleep}"><i>${S.cfg.sleep ? "✓" : ""}</i><span class="grow">Записывать сон<span class="sub">Поле «сон, ч» рядом с весом и средний сон в итогах недели</span></span></button></div>`;
+    if (S.hs === "missed" || S.hs === "unknown") h += `<h2>Ярлык</h2><div class="card"><div class="sub" style="font-size:13px;margin-bottom:10px">Иконка «Зал» на главном экране телефона — открывается сразу, без чата.</div><button class="btn sec" data-a="homescr">Добавить на главный экран</button></div>`;
     h += `<h2>Цвет приложения</h2><div class="card"><div class="colors">${THEMES.map(([id, name, c]) => `<button data-a="theme" data-v="${id}" aria-label="${name}" class="${id === S.cfg.theme ? "on" : ""} ${c ? "" : "tgc"}" style="${c ? `background:${c}` : ""}"></button>`).join("")}</div>
       <div class="sub" style="margin-top:10px;font-size:13px">${(THEMES.find(x => x[0] === S.cfg.theme) || THEMES[1])[1]}. Светлая и тёмная тема берутся из Telegram.</div></div>`;
     h += `<h2 id="backup">Резервная копия</h2><div class="card"><div class="sub" style="font-size:13px;margin-bottom:10px">${S.cfg.bk ? `Последняя: ${dShort(new Date(S.cfg.bk))}.` : "Ещё не делал."} Скопируй и отправь себе в «Избранное» Telegram.</div>
@@ -3634,7 +3775,7 @@ function renderSheet(){
       <div class="stepper"><button data-a="rep" data-i="${i}" data-s="-1" aria-label="Меньше">−</button><input data-rep="${i}" inputmode="numeric" aria-label="${unit} в ${i+1}-м подходе" value="${x}"><button data-a="rep" data-i="${i}" data-s="1" aria-label="Больше">+</button></div>
       <span class="sprev">${prevOf(i)}</span></div>`).join("")}
     <div class="small-actions"><button data-a="setn" data-s="-1">− подход</button><button data-a="setn" data-s="1">+ подход</button>${W && r.length > 1 ? `<button data-a="heavy" class="${S.sheet.heavy ? "on" : ""}" aria-pressed="${!!S.sheet.heavy}">${S.sheet.heavy ? "✓ Тяжело: −5% со 2-го" : "Тяжело идёт? −5%"}</button>` : ""}</div>
-    ${e.kind !== "t" ? `<div class="sub" style="margin-bottom:6px">Запас в последнем подходе</div>
+    ${e.kind !== "t" ? `<div class="sub" style="margin-bottom:6px">Запас в последнем подходе · цель ${rirGoal(k)}</div>
       <div class="seg" style="margin-bottom:12px">${[[0,"На пределе"],[1,"1–2 повт."],[3,"3 и больше"]].map(([v, l]) => `<button data-a="rir" data-v="${v}" class="${S.sheet.rir === v ? "on" : ""}">${l}</button>`).join("")}</div>` : ""}
     <input id="exNote" class="tinp" style="margin-bottom:14px" maxlength="80" placeholder="Заметка: ноет плечо, узкий хват…" value="${esc(S.sheet.note || "")}">
     <button class="btn" data-a="save" data-main>Сохранить</button>
@@ -3684,6 +3825,11 @@ document.addEventListener("click", async ev => {
   if (a === "open"){ haptic("light"); openSheet(el.dataset.k, el.dataset.o); }
   if (a === "pseg"){ S.pseg = el.dataset.v; haptic("light"); render(); }
   if (a === "addfood"){ S.view = "food"; S.fdate = today(); render(); window.scrollTo(0,0); setTimeout(() => { const q = $("#fq"); if (q) q.focus(); }, 60); }
+  if (a === "ncgo"){ S.view = "more"; S.moreTab = "prog"; haptic("light"); render(); window.scrollTo(0,0); }
+  if (a === "nccalf"){ S.ncCalf = S.ncCalf === false; haptic("light"); render(); }
+  if (a === "ncok"){ const n = await ncApply(); haptic("ok"); render(); toast(`Добавлено упражнений: ${n}. Веса для старта — в карточках`); }
+  if (a === "ncno"){ S.cfg.ncSnooze = iso(addDays(today(), 7)); await saveCfg(); render(); toast("Напомню через неделю"); }
+  if (a === "ncskip"){ S.cfg.ncDone = "skip"; await saveCfg(); render(); toast("Не буду предлагать. Добавить можно через «＋ Добавить упражнение»"); }
   if (a === "gobackup"){ S.view = "more"; S.moreTab = "data"; render(); setTimeout(() => { const b = $("#backup"); if (b) b.scrollIntoView({behavior:"smooth"}); }, 60); }
   if (a === "wedit"){ S.view = "progress"; S.pseg = "body"; S.bodyDate = iso(today()); render(); setTimeout(() => { const b = $("#bform"); if (b) b.scrollIntoView({behavior:"smooth"}); }, 60); }
   if (a === "qw"){ const inp = $("#qW"); inp.value = fmt(+(parseFloat(inp.value.replace(",", ".")) + (+el.dataset.s)).toFixed(1)); haptic("light"); }
@@ -3801,6 +3947,7 @@ document.addEventListener("click", async ev => {
   if (a === "exsel"){ haptic("light"); openExPicker(); }
   if (a === "progstep"){ const ks = progKeys(), i = ks.indexOf(S.prog) + (+el.dataset.n); if (ks[i]){ S.prog = ks[i]; haptic("light"); render(); } }
   if (a === "histall"){ S.histAll = !S.histAll; render(); }
+  if (a === "slopen"){ S.wOpen = true; S.slEdit = true; haptic("light"); render(); setTimeout(() => { const q = $("#qS"); if (q) q.focus(); }, 60); }
   if (a === "wopen"){ S.wOpen = true; haptic("light"); render(); setTimeout(() => { const q = $("#qW"); if (q) q.focus(); }, 60); }
   if (a === "mmenu"){ haptic("light"); openMealMenu(+el.dataset.v); }
   if (a === "mcopy"){
@@ -3823,6 +3970,7 @@ document.addEventListener("click", async ev => {
   if (a === "sumw"){ S.sumOff = Math.min(0, (S.sumOff || 0) + (+el.dataset.n)); haptic("light"); render(); }
   if (a === "gosum"){ S.view = "progress"; S.pseg = "train"; S.sumOff = +el.dataset.off; render(); window.scrollTo(0,0); }
   if (a === "gotoday"){ S.cur = today(); S.override = null; haptic("light"); render(); }
+  if (a === "fdc"){ const ds = iso(S.fdate), c = dayComplete(ds); S.fc[ds] = c ? 0 : 1; haptic("light"); render(); saveFc(); toast(c ? "День не войдёт в расчёт поддержки" : "День войдёт в расчёт поддержки"); }
   if (a === "fgotoday"){ S.fdate = today(); S.fq = ""; S.fmeal = null; haptic("light"); render(); }
   if (a === "fmealadd"){
     S.fmeal = +el.dataset.v; S.fmealAt = Date.now(); S.fq = ""; S.offRes = null; haptic("light"); render();
@@ -3889,7 +4037,7 @@ document.addEventListener("click", async ev => {
     S.fmeal = s2.m; S.fmealAt = Date.now();
     await rememberProduct(s2.it); await saveFood(ds); buildFreq();
     S.fq = ""; S.offRes = null; haptic("ok"); closeSheet(); render();
-    const T = kbju(), t = dayTotals(ds); toast(`${Math.round(entryTotals(e)[0])} ккал · за день ${Math.round(t[0])} из ${T.k}`);
+    const T = kbju(fromIso(ds)), t = dayTotals(ds); toast(`${Math.round(entryTotals(e)[0])} ккал · за день ${Math.round(t[0])} из ${T.k}`);
   }
   if (a === "fdel"){
     const ds = iso(S.fdate), i = S.fsheet.edit, old = S.food[ds][i]; S.food[ds].splice(i, 1); await saveFood(ds); buildFreq(); closeSheet(); render();
@@ -3965,9 +4113,20 @@ document.addEventListener("click", async ev => {
   if (a === "kbsave"){
     const v = id => Math.round(+$("#" + id).value);
     const t = {k:v("tk"), p:v("tp"), f:v("tf"), c:v("tc")};
+    if (S.cfg.pAuto !== false) t.c = Math.max(0, Math.round((t.k - t.p * 4 - t.f * 9) / 4));
     if (!(t.k >= 1000 && t.k <= 6000) || !(t.p > 0) || !(t.f > 0) || !(t.c >= 0)){ toast("Проверь цифры"); return; }
     S.cfg.kbju = t; try { await Store.set("cfg", JSON.stringify(S.cfg)); } catch(e){} haptic("ok"); toast("Цели сохранены");
   }
+  if (a === "optdb"){ S.cfg.dbreak = !S.cfg.dbreak; haptic("light"); await saveCfg(); render(); }
+  if (a === "optsl"){ S.cfg.sleep = !S.cfg.sleep; haptic("light"); await saveCfg(); render(); }
+  if (a === "homescr"){ try { tg.addToHomeScreen(); } catch(e){ toast("Эта версия Telegram не умеет добавлять ярлык"); } }
+  if (a === "slsave"){
+    const inp = $("#qS"), v = parseFloat((inp.value || "").replace(",", ".")), ds = iso(today());
+    if (!(v >= 2 && v <= 14)){ toast("Введи часы сна, например 7,5"); inp.focus(); return; }
+    S.body[ds] = Object.assign(S.body[ds] || {}, {sl: Math.round(v * 4) / 4}); await saveBodyMonth(ds.slice(0,7)); haptic("ok"); S.slEdit = false; S.wOpen = false; render(); toast(`Сон записан: ${fmt(Math.round(v * 4) / 4)} ч`);
+  }
+  if (a === "sledit"){ S.slEdit = true; render(); setTimeout(() => $("#qS")?.focus(), 60); }
+  if (a === "pauto"){ S.cfg.pAuto = S.cfg.pAuto === false; haptic("light"); await saveCfg(); render(); }
   if (a === "theme"){ S.cfg.theme = el.dataset.v; applyTheme(); haptic("light"); render(); try { await Store.set("cfg", JSON.stringify(S.cfg)); } catch(e){} }
   if (a === "more"){ S.moreTab = el.dataset.v; render(); }
   if (a === "bstep"){ const inp = $("#" + el.dataset.f); const base = parseFloat((inp.value || (el.dataset.f === "bT" ? "95" : "90")).replace(",", ".")); inp.value = fmt(+(base + (+el.dataset.s)).toFixed(1)); haptic("light"); }
@@ -3975,14 +4134,14 @@ document.addEventListener("click", async ev => {
     const ds = $("#bDate").value || iso(today());
     const w = parseFloat($("#bW").value.replace(",", "."));
     if (!(w > 30 && w < 300)){ toast("Проверь вес"); return; }
-    S.body[ds] = {w};
+    S.body[ds] = S.body[ds] && S.body[ds].sl != null ? {w, sl: S.body[ds].sl} : {w};
     GIRTHS.forEach(([f]) => { const v = parseFloat((($("#g_" + f) || {}).value || "").replace(",", ".")); if (v > 15 && v < 250) S.body[ds][f] = v; });
     await saveBodyMonth(ds.slice(0,7)); S.bodyDate = null; haptic("ok"); render(); toast("Замер сохранён");
   }
   if (a === "bdel"){ const ds = S.bodyDate || iso(today()), old = S.body[ds]; delete S.body[ds]; await saveBodyMonth(ds.slice(0,7)); S.bodyDate = null; render();
     toast("Замер удалён", {label:"Вернуть", fn: async () => { S.body[ds] = old; await saveBodyMonth(ds.slice(0,7)); render(); }}); }
   if (a === "export"){
-    const txt = JSON.stringify({v:3, days:S.days, body:S.body, food:S.food, my:S.my, sets:S.sets, cfg:S.cfg});
+    const txt = JSON.stringify({v:3, days:S.days, body:S.body, food:S.food, my:S.my, sets:S.sets, cfg:S.cfg, fc:S.fc});
     S.cfg.bk = Date.now(); saveCfg();
     try { await navigator.clipboard.writeText(txt); toast("Скопировано — отправь себе в «Избранное»"); }
     catch(e){ const r = $("#restore"); if (r) r.open = true; const io = $("#io"); io.value = txt; io.focus(); io.select(); toast("Выдели текст и скопируй вручную"); }
@@ -3996,6 +4155,7 @@ document.addEventListener("click", async ev => {
     S.days = d.days || {}; S.body = d.body || {}; S.food = d.food || {};
     if (d.my){ S.my = d.my; await saveMy(); }
     if (d.sets){ S.sets = d.sets; await saveSets(); }
+    if (d.fc){ S.fc = d.fc; await saveFc(); }
     if (d.cfg){ S.cfg = Object.assign(S.cfg, d.cfg); await saveCfg(); applyTheme(); applyProgram(); }
     for (const m of new Set(Object.keys(S.days).map(x => x.slice(0,7)))) await saveDay(Object.keys(S.days).find(x => x.startsWith(m)));
     for (const ds of Object.keys(S.food).sort()) { const mon = iso(mondayOf(fromIso(ds))); if (!S._wk || !S._wk.has(mon)){ (S._wk = S._wk || new Set()).add(mon); await saveFood(ds); } }
@@ -4020,6 +4180,7 @@ document.addEventListener("input", ev => {
 });
 document.addEventListener("keydown", ev => {
   if (ev.key === "Enter" && ev.target.id === "bcode") findBarcode(ev.target.value);
+  if (ev.key === "Enter" && ev.target.id === "qS"){ ev.preventDefault(); document.querySelector('[data-a="slsave"]')?.click(); }
   if (ev.key === "Enter" && ev.target.id === "qW"){ ev.preventDefault(); document.querySelector('[data-a="qwsave"]')?.click(); }
   if (ev.key === "Enter" && ev.target.id === "rq"){ ev.preventDefault(); document.querySelector('#rres [data-a="raddall"], #rres [data-a="radd"]')?.click(); }
   if (ev.key === "Enter" && ev.target.id === "cpW"){ ev.preventDefault(); document.querySelector('[data-a="cpnext"]')?.click(); }
@@ -4095,7 +4256,9 @@ mo.observe($("#view"), {childList:true, subtree:true}); mo.observe($("#panel"), 
   }
   applyTheme();
   try { await loadAll(); } catch(e){ toast("Не удалось загрузить данные: " + e); }
-  netBadge(); Store.flush();
+  netBadge(); Store.flush(); Dev.snap();
+  try { if (inTG && tg.checkHomeScreenStatus && tg.isVersionAtLeast("8.0")) tg.checkHomeScreenStatus(st => { S.hs = st; if (S.view === "more") render(); }); } catch(e){}
+  try { tg.onEvent && tg.onEvent("homeScreenAdded", () => { S.hs = "added"; toast("Ярлык добавлен на главный экран"); if (S.view === "more") render(); }); } catch(e){}
   applyProgram(); buildFreq();
   applyTheme();
   render();
