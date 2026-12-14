@@ -364,6 +364,13 @@ const ls = {
   del(k){ try { localStorage.removeItem(k); } catch(e){ delete mem[k]; } },
   keys(){ try { return Object.keys(localStorage); } catch(e){ return Object.keys(mem); } }
 };
+/* Полный экран (Bot API 8.0): только телефоны. Настройка на устройстве, ключ без PFX — не попадает в облако и копию. */
+const FS_OK = !!(inTG && tg.requestFullscreen && tg.isVersionAtLeast && tg.isVersionAtLeast("8.0") && /^(ios|android)/.test(tg.platform || ""));
+const fsWanted = () => ls.get("zal_fs") !== "0";
+function fsApply(on){
+  if (!FS_OK) return;
+  try { if (on && !tg.isFullscreen) tg.requestFullscreen(); else if (!on && tg.isFullscreen) tg.exitFullscreen(); } catch(e){}
+}
 /* Запасная копия в DeviceStorage (Bot API 9.0, до 5 МБ на пользователя): переживает очистку кеша webview.
    Восстанавливается, только если нет связи и в телефоне не осталось локальной копии. */
 const Dev = {
@@ -642,7 +649,7 @@ function vFood(){
 function foodResults(){
   const q = (S.fq || "").trim();
   if (!q){
-    const ds = iso(S.fdate), m = curMeal(), y = iso(addDays(S.fdate, -1));
+    const m = curMeal(), y = iso(addDays(S.fdate, -1));
     const yItems = (S.food[y] || []).filter(e => e.m === m);
     const fr = frequent();
     S.fres = [SHAKE].concat(fr);
@@ -1021,7 +1028,6 @@ function confetti(){
   document.body.appendChild(c); setTimeout(() => c.remove(), 1500);
 }
 const charts = [];
-const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || getComputedStyle(document.body).getPropertyValue(v).trim();
 function colorOf(v){ const el = document.createElement("i"); el.style.color = `var(${v})`; document.body.appendChild(el); const c = getComputedStyle(el).color; el.remove(); return c; }
 function mkChart(el, cfg){
   if (!window.Chart || !el) return;
@@ -1414,7 +1420,8 @@ function vMore(){
     h += `<h2>Мои наборы</h2><div class="card">${S.sets.length ? S.sets.map((st, i) => `<div class="myrow"><span class="grow">${esc(st.n)}<span class="sub" style="display:block;font-size:12px">${MEAL_NAMES[st.m]} · ${st.items.length} поз. · ${setKcal(st)} ккал</span></span><button data-a="setdel" data-i="${i}" aria-label="Удалить">×</button></div>`).join("") : `<div class="sub" style="font-size:13px">Пока пусто. Нажми ☆ у приёма пищи в «Еде», чтобы сохранить его как набор.</div>`}</div>`;
     h += `<h2>Опции</h2><div class="card">
       <button class="fdc ${S.cfg.dbreak ? "on" : ""}" data-a="optdb" aria-pressed="${!!S.cfg.dbreak}"><i>${S.cfg.dbreak ? "✓" : ""}</i><span class="grow">Разгрузочная неделя на поддержке<span class="sub">Цель калорий = твоя реальная поддержка. Меньше голода, похудение на неделю дольше</span></span></button>
-      <button class="fdc ${S.cfg.sleep ? "on" : ""}" data-a="optsl" aria-pressed="${!!S.cfg.sleep}"><i>${S.cfg.sleep ? "✓" : ""}</i><span class="grow">Записывать сон<span class="sub">Поле «сон, ч» рядом с весом и средний сон в итогах недели</span></span></button></div>`;
+      <button class="fdc ${S.cfg.sleep ? "on" : ""}" data-a="optsl" aria-pressed="${!!S.cfg.sleep}"><i>${S.cfg.sleep ? "✓" : ""}</i><span class="grow">Записывать сон<span class="sub">Поле «сон, ч» рядом с весом и средний сон в итогах недели</span></span></button>${FS_OK ? `
+      <button class="fdc ${fsWanted() ? "on" : ""}" data-a="optfs" aria-pressed="${fsWanted()}"><i>${fsWanted() ? "✓" : ""}</i><span class="grow">Во весь экран<span class="sub">Без шапки Telegram. Настройка только для этого телефона</span></span></button>` : ""}</div>`;
     if (S.hs === "missed" || S.hs === "unknown") h += `<h2>Ярлык</h2><div class="card"><div class="sub" style="font-size:13px;margin-bottom:10px">Иконка «Зал» на главном экране телефона — открывается сразу, без чата.</div><button class="btn sec" data-a="homescr">Добавить на главный экран</button></div>`;
     h += `<h2>Цвет приложения</h2><div class="card"><div class="colors">${THEMES.map(([id, name, c]) => `<button data-a="theme" data-v="${id}" aria-label="${name}" class="${id === S.cfg.theme ? "on" : ""} ${c ? "" : "tgc"}" style="${c ? `background:${c}` : ""}"></button>`).join("")}</div>
       <div class="sub" style="margin-top:10px;font-size:13px">${(THEMES.find(x => x[0] === S.cfg.theme) || THEMES[1])[1]}. Светлая и тёмная тема берутся из Telegram.</div></div>`;
@@ -1639,7 +1646,7 @@ document.addEventListener("click", async ev => {
     S.cfg.cex = Object.assign({}, S.cfg.cex, {[key]: {name:n, sets, lo, hi, kind, step: kind === "w" ? 2.5 : 0, rest:"90 с", def:20, tech:"Своё упражнение."}});
     applyProgram();
     const back = S.cex.back || {mode:"add", w:"A"};
-    S.picker = back; const fake = {dataset:{k:key}};
+    S.picker = back;
     const pk = back;
     if (pk.mode === "add"){ const pr = progOf(pk.w); pr.push(key); S.cfg.prog = Object.assign({}, S.cfg.prog, {[pk.w]: pr}); }
     else if (pk.mode === "forever"){ const pr = progOf(pk.w), idx = pk.i != null ? pk.i : pr.indexOf(pk.orig); if (idx >= 0) pr[idx] = key; S.cfg.prog = Object.assign({}, S.cfg.prog, {[pk.w]: pr}); }
@@ -1833,7 +1840,7 @@ document.addEventListener("click", async ev => {
   if (a === "recedit"){ const x = S.my[+el.dataset.i]; if (x && x.rec) openRecipe({n:x.n, items:x.rec.items, cw:x.rec.cw, por:x.rec.por}); }
   if (a === "radd"){ const it = (S.rres || [])[+el.dataset.i]; if (!it) return; S.rsheet.items.push({n:it.n, b:it.b, g:100}); S.rsheet.q = ""; haptic("light"); renderRecipe(); const gs = document.querySelectorAll(".rg"); if (gs.length){ const g = gs[gs.length - 1]; g.focus(); g.select(); } }
   if (a === "raddall"){ (S.rparse || []).forEach(x => S.rsheet.items.push({n:x.it.n, b:x.it.b, g:r1(x.g)})); S.rsheet.q = ""; haptic("light"); renderRecipe(); }
-  if (a === "rdel"){ const i = +el.dataset.i, old = S.rsheet.items[i]; S.rsheet.items.splice(i, 1); renderRecipe(); }
+  if (a === "rdel"){ const i = +el.dataset.i; S.rsheet.items.splice(i, 1); renderRecipe(); }
   if (a === "recsave"){
     const r = S.rsheet, n = (r.n || "").trim(), {t, g} = recTot(r), cw = r.cw > 0 ? r.cw : g;
     if (!n){ toast("Назови блюдо"); $("#rn").focus(); return; }
@@ -1861,6 +1868,7 @@ document.addEventListener("click", async ev => {
   }
   if (a === "optdb"){ S.cfg.dbreak = !S.cfg.dbreak; haptic("light"); await saveCfg(); render(); }
   if (a === "optsl"){ S.cfg.sleep = !S.cfg.sleep; haptic("light"); await saveCfg(); render(); }
+  if (a === "optfs"){ const on = !fsWanted(); ls.set("zal_fs", on ? "1" : "0"); haptic("light"); fsApply(on); render(); }
   if (a === "homescr"){ try { tg.addToHomeScreen(); } catch(e){ toast("Эта версия Telegram не умеет добавлять ярлык"); } }
   if (a === "slsave"){
     const inp = $("#qS"), v = parseFloat((inp.value || "").replace(",", ".")), ds = iso(today());
@@ -1992,6 +2000,9 @@ mo.observe($("#view"), {childList:true, subtree:true}); mo.observe($("#panel"), 
 (async function init(){
   if (tg){
     try { tg.ready(); tg.expand(); } catch(e){}
+    if (fsWanted()) fsApply(true);
+    try { tg.onEvent("fullscreenChanged", () => { if (S.view === "more") render(); }); } catch(e){}
+    try { tg.onEvent("fullscreenFailed", e => { if (e && e.error !== "ALREADY_FULLSCREEN") console.info("fullscreen:", e.error); }); } catch(e){}
     try { tg.setHeaderColor("secondary_bg_color"); tg.setBackgroundColor("secondary_bg_color"); } catch(e){}
     try { tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch(e){}
     try { tg.BackButton.onClick(closeSheet); } catch(e){}

@@ -370,8 +370,8 @@ h2{margin:var(--sp-5) 4px var(--sp-2)}
 .tech .th{font-size:11px;font-weight:700;color:var(--hint);text-transform:uppercase;letter-spacing:.4px;margin:10px 0 3px}
 .tech ol,.tech ul{margin:0;padding-left:20px;font-size:14px;line-height:1.45}
 .tech .terr li::marker{color:var(--danger)}
-#net{position:fixed;left:12px;right:12px;top:calc(8px + var(--safe-t));z-index:60;padding:8px 12px;border-radius:12px;background:var(--warn);color:#fff;font-size:13px;font-weight:600;text-align:center;transform:translateY(-200%);transition:transform .2s;pointer-events:none}
-#net.show{transform:none}
+#net{position:fixed;left:12px;right:12px;top:calc(8px + var(--safe-t));z-index:60;padding:8px 12px;border-radius:12px;background:var(--warn);color:#fff;font-size:13px;font-weight:600;text-align:center;transform:translateY(calc(-100% - 16px - var(--safe-t)));visibility:hidden;transition:transform .2s,visibility .2s;pointer-events:none}
+#net.show{transform:none;visibility:visible}
 body.netoff #view{padding-top:calc(52px + var(--safe-t))}
 #toast.act{width:calc(100% - 32px);max-width:420px}#toast.act>span{flex:1;min-width:0}
 .mvol{margin-top:10px;display:grid;gap:7px}
